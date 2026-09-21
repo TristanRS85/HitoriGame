@@ -1,20 +1,8 @@
-FLAGS = -std=c11 -Wall -Wextra -g -O2
-CPPFLAGS = -I/include -DDEBUG
-LDFLAGS = -lm
-
-all: hitori
-
-hitori: ./build/hitori.o ./build/grid.o
-	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
-
-./build/hitori.o: ./src/hitori.c ./include/hitori.h ./include/grid.h
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c $<
-
-./build/grid.o: ./src/grid.c ./include/grid.h
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c $<
+all:
+	make -C ./src
 
 clean:
-	@rm -f *.o 
+	make -C ./src clean
 
 help:
 	@echo "Usage:"
@@ -24,3 +12,7 @@ help:
 
 test:
 	@echo "Why are you here"
+
+uninstall:
+	make -C ./src clean
+	rm ./hitori 
