@@ -30,3 +30,10 @@ void grid_allocate(grid_t *g, int size){
         }
     }
 }
+
+void grid_free(const grid_t *g){
+    for (int i = 0; i < g->size; i++) {
+        free(g->grid[i]);
+    }
+    free(g->grid);
+}
