@@ -4,13 +4,7 @@
 
 */
 
-#include <stdio.h>
-#include <stdlib.h>
-
-typedef struct {
-    int size; // Number of elements in a row
-    char **grid; // Pointer to the grid
-} grid_t;
+#include "../include/grid.h"
 
 void grid_allocate(grid_t *g, int size){
     g->size = size;

@@ -2,6 +2,7 @@
 #define GRID_H
 
 #include <stdio.h>
+#include <stdlib.h>
 
 typedef struct {
     int size; // Number of elements in a row
