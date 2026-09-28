@@ -4,6 +4,7 @@
 
 */
 
+#include <stdio.h>
 #include <stdlib.h>
 
 typedef struct {
@@ -39,4 +40,17 @@ void grid_free(const grid_t *g){
         free(g->grid[i]);
     }
     free(g->grid);
+}
+
+void grid_print(const grid_t *g, FILE *fd){
+    if(!g->grid){
+        exit(EXIT_FAILURE);
+    }
+    for (int i = 0; i < g->size; i++) {
+        fprintf(fd, "%c", g->grid[i][0]);
+        for (int j = 1; j < g->size; j++) {
+            fprintf(fd, " %c", g->grid[i][j]);
+        }
+        fprintf(fd, "\n");
+    }
 }
