@@ -6,6 +6,11 @@
 
 #include "../include/grid.h"
 
+
+/*
+    Allocate a size by size matrix of char inside the grid_t g using calloc.
+    Return EXIT_FAILURE and free all already allocated cells if a calloc fails.
+*/
 void grid_allocate(grid_t *g, int size){
     g->size = size;
 
@@ -26,6 +31,10 @@ void grid_allocate(grid_t *g, int size){
     }
 }
 
+
+/*
+    free all the allocated space of the grid of grid_t g.
+*/
 void grid_free(const grid_t *g){
     if(!g->grid){
         return;
@@ -36,6 +45,12 @@ void grid_free(const grid_t *g){
     free(g->grid);
 }
 
+
+/*
+    Takes a pointer to an opened file and write the grid associated to the grid_t g
+    to the file. Each caracter of the grid is separated by an unique whitespace and
+    each line finish by \n. If the file pointer given is NULL we return EXIT_STATUS.
+*/
 void grid_print(const grid_t *g, FILE *fd){
     if(!g->grid){
         exit(EXIT_FAILURE);
