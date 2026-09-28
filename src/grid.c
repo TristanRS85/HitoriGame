@@ -49,7 +49,8 @@ void grid_free(const grid_t *g){
 /*
     Takes a pointer to an opened file and write the grid associated to the grid_t g
     to the file. Each caracter of the grid is separated by an unique whitespace and
-    each line finish by \n. If the file pointer given is NULL we return EXIT_STATUS.
+    each line finish by \n. If the file pointer given is NULL we return 
+    EXIT_FAILURE.
 */
 void grid_print(const grid_t *g, FILE *fd){
     if(!g->grid){
