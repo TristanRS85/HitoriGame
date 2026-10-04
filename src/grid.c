@@ -5,6 +5,7 @@
 */
 
 #include "../include/grid.h"
+#include <stdio.h>
 
 
 /*
@@ -12,11 +13,17 @@
     whereas the 4 LSB represent a value from 0x0 to 0xF) inside the grid_t g using 
     calloc. Return EXIT_FAILURE and free all already allocated cells if a calloc fails.
 */
-void grid_allocate(grid_t *g, int size){
-    g->size = size;
+void grid_allocate(grid_t *g, int size){  
+    if(!g){
+        fprintf(stderr, "ERROR: NULL POINTER given ");
+        exit(EXIT_FAILURE);
+    }
 
+    g->size = size;
     g->grid = calloc(size,sizeof(char*));
+
     if(!g->grid){
+        fprintf(stderr, "ERROR: Failed to allocate space for the grid. Please retry");
         exit(EXIT_FAILURE);
     }
 
@@ -27,6 +34,7 @@ void grid_allocate(grid_t *g, int size){
                 free(g->grid[j]);
             }
             free(g->grid);
+            fprintf(stderr, "ERROR: Failed to allocate space for the grid. Please retry");
             exit(EXIT_FAILURE);
         }
     }
@@ -37,9 +45,13 @@ void grid_allocate(grid_t *g, int size){
     free all the allocated space of the grid of grid_t g.
 */
 void grid_free(const grid_t *g){
-    if(!g->grid){
+    if(!g){
         return;
     }
+    else if(!g->grid){
+        return;
+    }
+
     for (int i = 0; i < g->size; i++) {
         free(g->grid[i]);
     }
@@ -54,9 +66,15 @@ void grid_free(const grid_t *g){
     EXIT_FAILURE.
 */
 void grid_print(const grid_t *g, FILE *fd){
-    if(!g->grid){
+    if(!g){
+        fprintf(stderr, "ERROR: The given grid doesnt exist NULL POINTER");
         exit(EXIT_FAILURE);
     }
+    else if(!g->grid){
+        fprintf(stderr, "ERROR: The given grid is empty");
+        exit(EXIT_FAILURE);
+    }
+
     for (int i = 0; i < g->size; i++) {
         char val = g->grid[i][0];
         val &= 0x0F;
