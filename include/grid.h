@@ -18,11 +18,11 @@ typedef struct {
     char **grid; // Pointer to the grid
 } grid_t;
 
-enum color {
+typedef enum {
     Grey  = 0,
     Black = 1,
     White = 2
-};
+} color_t;
 
 
 /*
@@ -32,5 +32,7 @@ enum color {
 void grid_allocate(grid_t *g, int size);
 void grid_free(const grid_t *g);
 void grid_print(const grid_t *g, FILE *fd);
+void set_color (int i, int j, grid_t *g, color_t c);
+char get_color (int i, int j, grid_t *g);
 
 #endif /* GRID_H */
