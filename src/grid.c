@@ -87,3 +87,23 @@ void grid_print(const grid_t *g, FILE *fd){
         fprintf(fd, "\n");
     }
 }
+
+/*
+    Take the position i,j of a cell of g and set the color using the value associated
+    to Black, Grey and White. It works by erasing the value of the previous color then
+    shifting the value of c by 4 and then copying this value to the 4 MSB of the byte.
+*/
+void set_color (int i, int j, grid_t *g, color_t c){
+    if(!g){
+        fprintf(stderr, "ERROR: The given grid doesnt exist NULL POINTER\n");
+        exit(EXIT_FAILURE);
+    }
+    else if(!g->grid){
+        fprintf(stderr, "ERROR: The given grid is empty\n");
+        exit(EXIT_FAILURE);
+    }
+
+    g->grid[i][j] &= 0x0F;
+    g->grid[i][j] |= (c << 4);
+
+}
