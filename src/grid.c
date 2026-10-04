@@ -8,8 +8,9 @@
 
 
 /*
-    Allocate a size by size matrix of char inside the grid_t g using calloc.
-    Return EXIT_FAILURE and free all already allocated cells if a calloc fails.
+    Allocate a size by size matrix of bytes (where the 2 MSB represent the colour
+    whereas the 4 LSB represent a value from 0x0 to 0xF) inside the grid_t g using 
+    calloc. Return EXIT_FAILURE and free all already allocated cells if a calloc fails.
 */
 void grid_allocate(grid_t *g, int size){
     g->size = size;
