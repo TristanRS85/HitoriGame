@@ -18,6 +18,12 @@ typedef struct {
     char **grid; // Pointer to the grid
 } grid_t;
 
+enum color {
+    Grey  = 0,
+    Black = 1,
+    White = 2
+};
+
 
 /*
     All function implemented by grid.c
