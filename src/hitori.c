@@ -11,9 +11,16 @@ int main() {
 
     for(int i = 0; i < grid.size; i++){
         for (int j = 0; j < grid.size; j++) {
-            grid.grid[i][j] |= 0xCF;
+            grid.grid[i][j] |= 0x0F;
         }
     }
+
+
+    set_color(0, 0, &grid, White);
+    char val = grid.grid[0][0];
+    val = val >> 4; 
+    fprintf(stdout,"%x\n",val);
+
 
     grid_print(&grid, fp);
 
