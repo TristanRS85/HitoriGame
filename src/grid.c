@@ -9,7 +9,7 @@
 
 
 /*
-    Allocate a size by size matrix of bytes (where the 2 MSB represent the colour
+    Allocate a size by size matrix of bytes (where the 4 MSB represent the colour
     whereas the 4 LSB represent a value from 0x0 to 0xF) inside the grid_t g using 
     calloc. Return EXIT_FAILURE and free all already allocated cells if a calloc fails.
 */
@@ -92,6 +92,8 @@ void grid_print(const grid_t *g, FILE *fd){
     Take the position i,j of a cell of g and set the color using the value associated
     to Black, Grey and White. It works by erasing the value of the previous color then
     shifting the value of c by 4 and then copying this value to the 4 MSB of the byte.
+    The function return an error if given a NULL pointer, an empty grid, an incorect
+    index or if the color given is unknown.
 */
 void set_color (int i, int j, grid_t *g, color_t c){
     if(!g){
@@ -102,7 +104,7 @@ void set_color (int i, int j, grid_t *g, color_t c){
         fprintf(stderr, "ERROR: The given grid is empty\n");
         exit(EXIT_FAILURE);
     }
-    else if(j >= g->size || i >= g->size){
+    else if(j >= g->size || i >= g->size || j < 0 || i < 0){
         fprintf(stderr, "ERROR: Index out of bounds\n");
         exit(EXIT_FAILURE);
     }
