@@ -17,8 +17,7 @@ int main() {
 
 
     set_color(0, 0, &grid, White);
-    char val = grid.grid[0][0];
-    val = val >> 4; 
+    char val = get_color(0, 0, &grid);
     fprintf(stdout,"%x\n",val);
 
 
