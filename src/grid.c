@@ -58,9 +58,13 @@ void grid_print(const grid_t *g, FILE *fd){
         exit(EXIT_FAILURE);
     }
     for (int i = 0; i < g->size; i++) {
-        fprintf(fd, "%c", g->grid[i][0]);
+        char val = g->grid[i][0];
+        val &= 0x0F;
+        fprintf(fd, "%x", val);
         for (int j = 1; j < g->size; j++) {
-            fprintf(fd, " %c", g->grid[i][j]);
+            val = g->grid[i][j];
+            val &= 0x0F;
+            fprintf(fd, " %x", val);
         }
         fprintf(fd, "\n");
     }
