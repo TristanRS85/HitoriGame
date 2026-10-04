@@ -102,8 +102,15 @@ void set_color (int i, int j, grid_t *g, color_t c){
         fprintf(stderr, "ERROR: The given grid is empty\n");
         exit(EXIT_FAILURE);
     }
+    else if(j >= g->size || i >= g->size){
+        fprintf(stderr, "ERROR: Index out of bounds\n");
+        exit(EXIT_FAILURE);
+    }
+    else if(c != Grey || c != Black || c != White){
+        fprintf(stderr, "ERROR: Color value is incorrect\n");
+        exit(EXIT_FAILURE);
+    }
 
     g->grid[i][j] &= 0x0F;
     g->grid[i][j] |= (c << 4);
-
 }
