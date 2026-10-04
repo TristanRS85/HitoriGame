@@ -15,7 +15,7 @@
 */
 void grid_allocate(grid_t *g, int size){  
     if(!g){
-        fprintf(stderr, "ERROR: NULL POINTER given ");
+        fprintf(stderr, "ERROR: NULL POINTER given yhe pointer can't be NULL\n");
         exit(EXIT_FAILURE);
     }
 
@@ -23,7 +23,7 @@ void grid_allocate(grid_t *g, int size){
     g->grid = calloc(size,sizeof(char*));
 
     if(!g->grid){
-        fprintf(stderr, "ERROR: Failed to allocate space for the grid. Please retry");
+        fprintf(stderr, "ERROR: Failed to allocate space for the grid. Please retry\n");
         exit(EXIT_FAILURE);
     }
 
@@ -34,7 +34,7 @@ void grid_allocate(grid_t *g, int size){
                 free(g->grid[j]);
             }
             free(g->grid);
-            fprintf(stderr, "ERROR: Failed to allocate space for the grid. Please retry");
+            fprintf(stderr, "ERROR: Failed to allocate space for the grid. Please retry\n");
             exit(EXIT_FAILURE);
         }
     }
@@ -67,11 +67,11 @@ void grid_free(const grid_t *g){
 */
 void grid_print(const grid_t *g, FILE *fd){
     if(!g){
-        fprintf(stderr, "ERROR: The given grid doesnt exist NULL POINTER");
+        fprintf(stderr, "ERROR: The given grid doesnt exist NULL POINTER\n");
         exit(EXIT_FAILURE);
     }
     else if(!g->grid){
-        fprintf(stderr, "ERROR: The given grid is empty");
+        fprintf(stderr, "ERROR: The given grid is empty\n");
         exit(EXIT_FAILURE);
     }
 
