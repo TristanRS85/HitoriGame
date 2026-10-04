@@ -106,7 +106,7 @@ void set_color (int i, int j, grid_t *g, color_t c){
         fprintf(stderr, "ERROR: Index out of bounds\n");
         exit(EXIT_FAILURE);
     }
-    else if(c != Grey || c != Black || c != White){
+    else if(c != Grey && c != Black && c != White){
         fprintf(stderr, "ERROR: Color value is incorrect\n");
         exit(EXIT_FAILURE);
     }
