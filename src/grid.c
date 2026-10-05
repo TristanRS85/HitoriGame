@@ -190,3 +190,18 @@ char get_value (int i, int j, const grid_t *g){
 
     return val;
 }
+
+bool is_consistent(grid_t *g){
+    for(int i = 0; i < g->size; i++){
+        for(int j = 0; j < g->size; j++){
+        
+        }
+    }
+    return true;
+}
+
+bool unique_white(int i, int j, grid_t *g){
+    
+}
+
+bool // For white all connected go treat grey as white and do a CFC after (need an array of all the white and another with all grey)
