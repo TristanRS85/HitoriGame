@@ -11,7 +11,8 @@ int main() {
 
     for(int i = 0; i < grid.size; i++){
         for (int j = 0; j < grid.size; j++) {
-            grid.grid[i][j] |= 0x0F;
+            set_value(i, j, &grid, 0x03);
+            get_color(i, j, &grid);
         }
     }
 
