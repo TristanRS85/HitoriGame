@@ -91,19 +91,11 @@ void grid_print(const grid_t *g, FILE *fd){
     Take the position i,j of a cell of g and set the color using the value associated
     to Black, Grey and White. It works by erasing the value of the previous color then
     shifting the value of c by 4 and then copying this value to the 4 MSB of the byte.
-    The function return an error if given a NULL pointer, an empty grid, an incorect
-    index or if the color given is unknown.
+    The function return an error if given an incorect index or if the color given is 
+    unknown.
 */
 void set_color (int i, int j, grid_t *g, color_t c){
-    if(!g){
-        fprintf(stderr, "ERROR: The given grid doesnt exist NULL POINTER\n");
-        exit(EXIT_FAILURE);
-    }
-    else if(!g->grid){
-        fprintf(stderr, "ERROR: The given grid is empty\n");
-        exit(EXIT_FAILURE);
-    }
-    else if(j >= g->size || i >= g->size || j < 0 || i < 0){
+    if(j >= g->size || i >= g->size || j < 0 || i < 0){
         fprintf(stderr, "ERROR: Index out of bounds\n");
         exit(EXIT_FAILURE);
     }
@@ -120,19 +112,11 @@ void set_color (int i, int j, grid_t *g, color_t c){
     Take the position i,j of a cell of g and return the numerical value associated to his
     color (so 0 for Grey, 1 for Black and 2 for White). It's done by shifting by 4 the
     bits representing the color in order to cast the color type to check if it's a valid
-    color and then return. get_color returns an error if given a NULL pointer, an empty
-    grid, an incorect index or if the color of the cell is unknown.
+    color and then return. get_color returns an error if given an incorect index or if the
+    color of the cell is unknown.
 */
 char get_color (int i, int j, grid_t *g){
-    if(!g){
-        fprintf(stderr, "ERROR: The given grid doesnt exist NULL POINTER\n");
-        exit(EXIT_FAILURE);
-    }
-    else if(!g->grid){
-        fprintf(stderr, "ERROR: The given grid is empty\n");
-        exit(EXIT_FAILURE);
-    }
-    else if(j >= g->size || i >= g->size || j < 0 || i < 0){
+    if(j >= g->size || i >= g->size || j < 0 || i < 0){
         fprintf(stderr, "ERROR: Index out of bounds\n");
         exit(EXIT_FAILURE);
     }
