@@ -90,13 +90,13 @@ void grid_print(const grid_t *g, FILE *fd){
 
             switch (color) {
                 case White: 
-                    color_id = 47;
+                    color_id = WHITE_COLOR_ID;
                     break;
                 case Grey:
-                    color_id = 243;
+                    color_id = GREY_COLOR_ID;
                     break;
                 case Black: 
-                    color_id = 40;
+                    color_id = BLACK_COLOR_ID;
                     break;
             }
 
@@ -123,8 +123,8 @@ void set_color (int i, int j, grid_t *g, color_t c){
         exit(EXIT_FAILURE);
     }
 
-    g->grid[i][j] &= 0x0F;
-    g->grid[i][j] |= (c << 4);
+    g->grid[i][j] &= LOWER_BYTE_MASK;
+    g->grid[i][j] |= (c << HALF_BYTE);
 }
 
 /*
@@ -141,7 +141,7 @@ char get_color (int i, int j, const grid_t *g){
     }
 
     char val = g->grid[i][j];
-    val = val >> 4;
+    val = val >> HALF_BYTE;
 
     color_t c = (color_t)val;
 
@@ -165,12 +165,12 @@ void set_value (int i, int j, grid_t *g, char c){
         fprintf(stderr, "ERROR: Index out of bounds\n");
         exit(EXIT_FAILURE);
     }
-    else if((unsigned char)c > 0x0F){
+    else if((unsigned char)c > LOWER_BYTE_MASK){
         fprintf(stderr, "ERROR: The given value must be between 0x0F and 0x00\n");
         exit(EXIT_FAILURE);
     }
 
-    g->grid[i][j] &= 0xF0;
+    g->grid[i][j] &= UPPER_BYTE_MASK;
     g->grid[i][j] |= c; 
 }
 
@@ -186,7 +186,7 @@ char get_value (int i, int j, const grid_t *g){
     }
 
     char val = g->grid[i][j];
-    val &= 0x0F;
+    val &= LOWER_BYTE_MASK;
 
     return val;
 }

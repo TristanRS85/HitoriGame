@@ -7,7 +7,18 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
+/*
+    Macro definition
+*/
+
+#define WHITE_COLOR_ID 47
+#define GREY_COLOR_ID 243
+#define BLACK_COLOR_ID 40
+#define HALF_BYTE 4
+#define LOWER_BYTE_MASK 0x0F
+#define UPPER_BYTE_MASK 0xF0
 
 /*
     Structure needed by grid.c
@@ -36,5 +47,6 @@ void set_color (int i, int j, grid_t *g, color_t c);
 char get_color (int i, int j, const grid_t *g);
 void set_value (int i, int j, grid_t *g, char c);
 char get_value (int i, int j, const grid_t *g);
+bool is_consistent(grid_t *g);
 
 #endif /* GRID_H */
