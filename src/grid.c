@@ -154,3 +154,20 @@ void set_value (int i, int j, grid_t *g, char c){
     g->grid[i][j] &= 0xF0;
     g->grid[i][j] |= c; 
 }
+
+/*
+    Take the position i,j of a cell of g and return the value associated (so a value between 
+    0x00 and 0x0F). It's done by keeping only the 4 LSB in order to get the value of the cell.
+    get_value returns an error if given an incorect index.
+*/
+char get_value (int i, int j, grid_t *g){
+    if(j >= g->size || i >= g->size || j < 0 || i < 0){
+        fprintf(stderr, "ERROR: Index out of bounds\n");
+        exit(EXIT_FAILURE);
+    }
+
+    char val = g->grid[i][j];
+    val &= 0x0F;
+
+    return val;
+}
