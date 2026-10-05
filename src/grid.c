@@ -5,7 +5,6 @@
 */
 
 #include "../include/grid.h"
-#include <stdio.h>
 
 
 /*
@@ -149,4 +148,25 @@ char get_color (int i, int j, grid_t *g){
     }
 
     return c;
+}
+
+
+/*
+    Take the position i,j of a cell of g and set it's value to a value between 0x00 and
+    0x0F. It's done by reseting the curent value and putting the 4 LSB of c inside the
+    cell. set_value returns an error if given an incorect index or if the given value of
+    the cell is not between 0x0F and 0x00.
+*/
+void set_value (int i, int j, grid_t *g, char c){
+    if(j >= g->size || i >= g->size || j < 0 || i < 0){
+        fprintf(stderr, "ERROR: Index out of bounds\n");
+        exit(EXIT_FAILURE);
+    }
+    else if((unsigned char)c > 0x0F){
+        fprintf(stderr, "ERROR: The given value must be between 0x0F and 0x00\n");
+        exit(EXIT_FAILURE);
+    }
+
+    g->grid[i][j] &= 0xF0;
+    g->grid[i][j] |= c; 
 }

@@ -34,5 +34,7 @@ void grid_free(const grid_t *g);
 void grid_print(const grid_t *g, FILE *fd);
 void set_color (int i, int j, grid_t *g, color_t c);
 char get_color (int i, int j, grid_t *g);
+void set_value (int i, int j, grid_t *g, char c);
+char get_value (int i, int j, grid_t *g);
 
 #endif /* GRID_H */
