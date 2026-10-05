@@ -18,11 +18,13 @@ int main() {
 
 
     set_color(0, 0, &grid, White);
+    set_color(1, 1, &grid, Black);
     set_value(0, 0, &grid, 0x0F);
     char val = get_color(0, 0, &grid);
     fprintf(stdout,"color: %x\n",val);
     fprintf(stdout,"val: %x\n",get_value(0, 0, &grid));
 
+    grid_print(&grid, stdout);
     grid_print(&grid, fp);
 
     grid_free(&grid);

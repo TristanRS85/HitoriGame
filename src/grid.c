@@ -60,9 +60,10 @@ void grid_free(const grid_t *g){
 
 /*
     Takes a pointer to an opened file and write the grid associated to the grid_t g
-    to the file. Each caracter of the grid is separated by an unique whitespace and
-    each line finish by \n. If the file pointer given is NULL we return 
-    EXIT_FAILURE.
+    to the file. Each caracter of the grid is separated by an unique whitespace, every
+    caracter has his color displayed with his ANSI code and each line finish by \n. If
+    the file pointer given is NULL we return EXIT_FAILURE, if the grid is empty and if
+    the file descriptor is NULL.
 */
 void grid_print(const grid_t *g, FILE *fd){
     if(!g){
@@ -73,15 +74,33 @@ void grid_print(const grid_t *g, FILE *fd){
         fprintf(stderr, "ERROR: The given grid is empty\n");
         exit(EXIT_FAILURE);
     }
+    else if(!fd){
+        fprintf(stderr, "ERROR: The given file descriptor is NULL\n");
+        exit(EXIT_FAILURE);
+    }
 
     for (int i = 0; i < g->size; i++) {
-        char val = g->grid[i][0];
-        val &= 0x0F;
-        fprintf(fd, "%x", val);
-        for (int j = 1; j < g->size; j++) {
-            val = g->grid[i][j];
-            val &= 0x0F;
-            fprintf(fd, " %x", val);
+        char val;
+        color_t color;
+        
+        for (int j = 0; j < g->size; j++) {   
+            color = get_color(i, j, g);
+            val = get_value(i, j, g);
+            int color_id;
+
+            switch (color) {
+                case White: 
+                    color_id = 47;
+                    break;
+                case Grey:
+                    color_id = 243;
+                    break;
+                case Black: 
+                    color_id = 40;
+                    break;
+            }
+
+            fprintf(fd, "%s\e[%dm%x\e[0m", j == 0 ? "":" ", color_id, val);
         }
         fprintf(fd, "\n");
     }
@@ -115,7 +134,7 @@ void set_color (int i, int j, grid_t *g, color_t c){
     color and then return. get_color returns an error if given an incorect index or if the
     color of the cell is unknown.
 */
-char get_color (int i, int j, grid_t *g){
+char get_color (int i, int j, const grid_t *g){
     if(j >= g->size || i >= g->size || j < 0 || i < 0){
         fprintf(stderr, "ERROR: Index out of bounds\n");
         exit(EXIT_FAILURE);
@@ -160,7 +179,7 @@ void set_value (int i, int j, grid_t *g, char c){
     0x00 and 0x0F). It's done by keeping only the 4 LSB in order to get the value of the cell.
     get_value returns an error if given an incorect index.
 */
-char get_value (int i, int j, grid_t *g){
+char get_value (int i, int j, const grid_t *g){
     if(j >= g->size || i >= g->size || j < 0 || i < 0){
         fprintf(stderr, "ERROR: Index out of bounds\n");
         exit(EXIT_FAILURE);
