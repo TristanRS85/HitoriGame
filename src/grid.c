@@ -222,3 +222,30 @@ bool unique_white(int i, int j, grid_t *g){
 
     return counter == 2; // This value has to be two because with our for loop we will check the i,j cell two times.
 }
+
+/*
+    this function take the position of a white or grey cell inside of the grid g and a pointer to an 
+    array of boolean this array has a size by size length with all cells set to false. The function
+    will modify this array by setting each coresponding visited cell to true we will do that by 
+    implementing a simple modified DFS algorithm.
+*/
+void is_connected(int i, int j, grid_t *g, bool *seen){// For white all connected go treat grey as white and do a CFC after (need an array of all the white and another with all grey)
+    if(get_color(i, j, g) == Black){
+        fprintf(stderr, "ERROR: The input cant be a Black cell\n");
+        exit(EXIT_FAILURE);
+    }
+
+    seen[i * g->size + j] = true;
+    
+    for (int k = 0; k < 4; k++) {
+        int newI = i + OFFSET_I[k];
+        int newJ = j + OFFSET_J[k];
+        if (newI < 0 || newI >= g->size || newJ < 0 || newJ >= g->size){
+            continue;
+        }
+        if (get_color(newI, newJ, g) == Black || seen[newI * g->size + j]){
+            continue;
+        }
+        is_connected(newI, newJ, g, seen);
+    }
+}

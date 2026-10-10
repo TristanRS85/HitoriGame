@@ -19,6 +19,8 @@
 #define HALF_BYTE 4
 #define LOWER_BYTE_MASK 0x0F
 #define UPPER_BYTE_MASK 0xF0
+#define OFFSET_I ((int[]) {-1, 1, 0, 0})
+#define OFFSET_J ((int[]) {0, 0, -1, 1})
 
 /*
     Structure needed by grid.c
