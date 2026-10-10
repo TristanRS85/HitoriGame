@@ -311,3 +311,23 @@ bool is_consistent(grid_t *g){
     free(seen);
     return true;
 }
+
+/*
+    Return true if the grid is consistent and if there is no grey cell left.
+*/
+bool is_valid(grid_t *g){
+
+    if (!is_consistent(g)) {
+        return false;
+    }
+
+    for(int i = 0; i < g->size; i++){
+        for(int j = 0; j < g->size; j++){
+            if(get_color(i, j, g) == Grey){
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
