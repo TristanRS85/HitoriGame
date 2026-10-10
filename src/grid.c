@@ -223,7 +223,7 @@ bool unique_white(int i, int j, grid_t *g){
     implementing a simple modified DFS algorithm. The function return an error if a black cell is
     given as an input.
 */
-void is_connected(int i, int j, grid_t *g, bool *seen){// For white all connected go treat grey as white and do a CFC after (need an array of all the white and another with all grey)
+void is_connected(int i, int j, grid_t *g, bool *seen){
     if(get_color(i, j, g) == Black){
         fprintf(stderr, "ERROR: The input cant be a Black cell\n");
         exit(EXIT_FAILURE);
@@ -267,6 +267,14 @@ bool no_black_adjacent(int i, int j, grid_t *g){
     return true;
 }
 
+/*
+    This function take a grid and return if the current state of the grid is correct. It's done by
+    calling some other function: On each black cell we look if there is some adjacent black cell if
+    it's the case we return false. If the cell is white we check if it's the only white cell on this
+    line/column on this particular value. If the cell is grey or white it will check if it was reached
+    by the DFS done on the first white/grey cell ensuring a path between all of these cell. The function
+    return an error if the calloc for seen fails.
+*/
 bool is_consistent(grid_t *g){
     bool *seen = calloc(g->size * g->size, sizeof(bool));
     bool dfsDone = false;
