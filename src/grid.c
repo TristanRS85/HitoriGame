@@ -224,10 +224,11 @@ bool unique_white(int i, int j, grid_t *g){
 }
 
 /*
-    this function take the position of a white or grey cell inside of the grid g and a pointer to an 
+    This function take the position of a white or grey cell inside of the grid g and a pointer to an 
     array of boolean this array has a size by size length with all cells set to false. The function
     will modify this array by setting each coresponding visited cell to true we will do that by 
-    implementing a simple modified DFS algorithm.
+    implementing a simple modified DFS algorithm. The function return an error if a black cell is
+    given as an input.
 */
 void is_connected(int i, int j, grid_t *g, bool *seen){// For white all connected go treat grey as white and do a CFC after (need an array of all the white and another with all grey)
     if(get_color(i, j, g) == Black){
@@ -248,4 +249,27 @@ void is_connected(int i, int j, grid_t *g, bool *seen){// For white all connecte
         }
         is_connected(newI, newJ, g, seen);
     }
+}
+
+/*
+    This function return true if there's no immediate neighbor is a black cell. This function return
+    an error if given a white or grey cell.
+*/
+bool no_black_adjacent(int i, int j, grid_t *g){
+    if(get_color(i, j, g) != Black){
+        fprintf(stderr, "ERROR: The input must be a Black cell\n");
+        exit(EXIT_FAILURE);
+    }
+
+    for (int k = 0; k < 4; k++) {
+        int newI = i + OFFSET_I[k];
+        int newJ = j + OFFSET_J[k];
+        if (newI < 0 || newI >= g->size || newJ < 0 || newJ >= g->size){
+            continue;
+        }
+        if (get_color(newI, newJ, g) == Black){
+            return false;
+        }
+    }
+    return true;
 }
