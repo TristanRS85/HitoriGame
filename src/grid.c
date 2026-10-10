@@ -200,8 +200,25 @@ bool is_consistent(grid_t *g){
     return true;
 }
 
+/*
+    Take the position i,j of a white cell and return true if there only one white cell on this
+    line and column that has the same value (i.e herself). This function return an error if
+    it's called on a non white cell.
+*/
 bool unique_white(int i, int j, grid_t *g){
-    
-}
+    if(get_color(i, j, g) != White){
+        fprintf(stderr, "ERROR: The input must be a white cell\n");
+        exit(EXIT_FAILURE);
+    }
 
-bool // For white all connected go treat grey as white and do a CFC after (need an array of all the white and another with all grey)
+    int val = get_value(i, j, g);
+    int counter = 0;
+    
+    for (int k = 0; k < g->size; k++) {
+        if ( (get_value(i, k, g) == val && get_color(i, k, g) == White) || (get_value(k, j, g) == val && get_color(k, j, g) == White) ) {
+            counter++;
+        }
+    }
+
+    return counter == 2; // This value has to be two because with our for loop we will check the i,j cell two times.
+}
