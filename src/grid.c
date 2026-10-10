@@ -5,6 +5,7 @@
 */
 
 #include "../include/grid.h"
+#include <stdbool.h>
 
 
 /*
@@ -206,12 +207,13 @@ bool unique_white(int i, int j, grid_t *g){
     int counter = 0;
     
     for (int k = 0; k < g->size; k++) {
-        if ( (get_value(i, k, g) == val && get_color(i, k, g) == White) || (get_value(k, j, g) == val && get_color(k, j, g) == White) ) {
-            counter++;
-        }
+        if (k != j && get_color(i, k, g) == White && get_value(i, k, g) == val)
+            return false;
+        if (k != i && get_color(k, j, g) == White && get_value(k, j, g) == val)
+            return false;
     }
 
-    return counter == 2; // This value has to be two because with our for loop we will check the i,j cell two times.
+    return true;
 }
 
 /*
