@@ -5,7 +5,6 @@
 */
 
 #include "../include/grid.h"
-#include <stdbool.h>
 
 
 /*
@@ -204,7 +203,6 @@ bool unique_white(int i, int j, grid_t *g){
     }
 
     int val = get_value(i, j, g);
-    int counter = 0;
     
     for (int k = 0; k < g->size; k++) {
         if (k != j && get_color(i, k, g) == White && get_value(i, k, g) == val)
@@ -287,9 +285,11 @@ bool is_consistent(grid_t *g){
     for(int i = 0; i < g->size; i++){
         for(int j = 0; j < g->size; j++){
 
-            if(get_color(i, j, g) == Black && !no_black_adjacent(i, j, g)){
-                free(seen);
-                return false;
+            if(get_color(i, j, g) == Black){
+                if (!no_black_adjacent(i, j, g)) {
+                    free(seen);
+                    return false;
+                }
             }
             else { // if the color is Grey or White
                 if (!dfsDone) {
