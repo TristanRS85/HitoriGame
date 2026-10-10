@@ -191,15 +191,6 @@ char get_value (int i, int j, const grid_t *g){
     return val;
 }
 
-bool is_consistent(grid_t *g){
-    for(int i = 0; i < g->size; i++){
-        for(int j = 0; j < g->size; j++){
-        
-        }
-    }
-    return true;
-}
-
 /*
     Take the position i,j of a white cell and return true if there only one white cell on this
     line and column that has the same value (i.e herself). This function return an error if
@@ -244,7 +235,7 @@ void is_connected(int i, int j, grid_t *g, bool *seen){// For white all connecte
         if (newI < 0 || newI >= g->size || newJ < 0 || newJ >= g->size){
             continue;
         }
-        if (get_color(newI, newJ, g) == Black || seen[newI * g->size + j]){
+        if (get_color(newI, newJ, g) == Black || seen[newI * g->size + newJ]){
             continue;
         }
         is_connected(newI, newJ, g, seen);
@@ -271,5 +262,42 @@ bool no_black_adjacent(int i, int j, grid_t *g){
             return false;
         }
     }
+    return true;
+}
+
+bool is_consistent(grid_t *g){
+    bool *seen = calloc(g->size * g->size, sizeof(bool));
+    bool dfsDone = false;
+
+    if(!seen){
+        fprintf(stderr, "ERROR: Failed to allocate space for the grid. Please retry\n");
+        exit(EXIT_FAILURE);
+    }
+
+    for(int i = 0; i < g->size; i++){
+        for(int j = 0; j < g->size; j++){
+
+            if(get_color(i, j, g) == Black && !no_black_adjacent(i, j, g)){
+                free(seen);
+                return false;
+            }
+            else { // if the color is Grey or White
+                if (!dfsDone) {
+                    is_connected(i, j, g, seen);
+                    dfsDone = true;
+                }
+                if (!seen[i * g->size + j]){
+                    free(seen);
+                    return false;
+                }
+                if (get_color(i, j, g) == White && ! unique_white(i, j, g)){
+                    free(seen);
+                    return false;
+                }
+            }
+        }
+    }
+
+    free(seen);
     return true;
 }
