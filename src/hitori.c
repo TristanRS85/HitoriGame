@@ -1,5 +1,4 @@
 #include "../include/grid.h"
-#include <stdio.h>
 
 int
 main() {
@@ -66,6 +65,10 @@ main() {
     fprintf(stdout, "consistent\n");
   } else {
     fprintf(stdout, "not consistent\n");
+  }
+
+  if (check_char('a')) {
+    fprintf(stdout, "this value is correct\n");
   }
 
   grid_free(&grid);

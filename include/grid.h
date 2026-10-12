@@ -47,4 +47,8 @@ char get_value(int i, int j, const grid_t *g);
 bool is_consistent(grid_t *g);
 bool is_valid(grid_t *g);
 
+// Grid parsing functions
+
+bool check_char(const char c);
+
 #endif /* GRID_H */

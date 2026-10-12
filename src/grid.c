@@ -341,3 +341,20 @@ is_valid(grid_t *g) {
 
   return true;
 }
+
+/*
+
+  This part of the code is used for the grid parsing
+
+*/
+
+/*
+  return true if the given caracter is part of the autorized values
+  (0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,f)
+*/
+bool
+check_char(const char c) {
+  return (c == '0' || c == '1' || c == '2' || c == '3' || c == '4' ||
+          c == '5' || c == '6' || c == '7' || c == '8' || c == '9' ||
+          c == 'a' || c == 'b' || c == 'c' || c == 'd' || c == 'e' || c == 'f');
+}
