@@ -14,7 +14,7 @@
 */
 
 #define MIN_GRID_SIZE   3
-#define MAX_GRID_SIZE   16
+#define MAX_GRID_SIZE   15
 #define WHITE_COLOR_ID  47
 #define GREY_COLOR_ID   243
 #define BLACK_COLOR_ID  40

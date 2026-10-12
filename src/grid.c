@@ -172,16 +172,17 @@ get_color(int i, int j, const grid_t *g) {
   Take the position i,j of a cell of g and set it's value to a value between
   0x00 and 0x0F. It's done by reseting the curent value and putting the 4 LSB of
   c inside the cell. set_value returns an error if given an incorect index or if
-  the given value of the cell is not between 0x0F and 0x00.
+  the given value of the cell is not between 1 or the grid size.
 */
 void
 set_value(int i, int j, grid_t *g, char c) {
   if (j >= g->size || i >= g->size || j < 0 || i < 0) {
     fprintf(stderr, "hitori: error: Index out of bounds\n");
     exit(EXIT_FAILURE);
-  } else if ((unsigned char) c > LOWER_BYTE_MASK || (unsigned char) c == 0) {
-    fprintf(stderr,
-            "hitori: error: The given value must be between 0x0F and 0x01\n");
+  } else if ((unsigned char) c > g->size || (unsigned char) c == 0) {
+    fprintf(
+        stderr,
+        "hitori: error: The given value must be between 1 and the grid size\n");
     exit(EXIT_FAILURE);
   }
 
