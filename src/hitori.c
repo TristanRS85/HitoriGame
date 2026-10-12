@@ -3,7 +3,7 @@
 int
 main() {
 
-  FILE *fp = fopen("test.txt", "w");
+  FILE *fp = fopen("test2.txt", "w");
 
   grid_t grid;
 
@@ -72,6 +72,12 @@ main() {
   }
 
   grid_free(&grid);
+
+  grid_t grid2;
+
+  file_parser(&grid2, "test.txt");
+
+  grid_print(&grid2, stdout);
 
   fclose(fp);
   return (0);

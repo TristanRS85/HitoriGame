@@ -84,12 +84,15 @@ grid_print(const grid_t *g, FILE *fd) {
   if (!g) {
     fprintf(stderr,
             "hitori: error: The given grid doesnt exist NULL POINTER\n");
+    grid_free(g);
     exit(EXIT_FAILURE);
   } else if (!g->grid) {
     fprintf(stderr, "hitori: error: The given grid is empty\n");
+    grid_free(g);
     exit(EXIT_FAILURE);
   } else if (!fd) {
     fprintf(stderr, "hitori: error: The given file descriptor is NULL\n");
+    grid_free(g);
     exit(EXIT_FAILURE);
   }
 
@@ -131,9 +134,11 @@ void
 set_color(int i, int j, grid_t *g, color_t c) {
   if (j >= g->size || i >= g->size || j < 0 || i < 0) {
     fprintf(stderr, "hitori: error: Index out of bounds\n");
+    grid_free(g);
     exit(EXIT_FAILURE);
   } else if (c != Grey && c != Black && c != White) {
     fprintf(stderr, "hitori: error: Color value is incorrect\n");
+    grid_free(g);
     exit(EXIT_FAILURE);
   }
 
@@ -152,6 +157,7 @@ char
 get_color(int i, int j, const grid_t *g) {
   if (j >= g->size || i >= g->size || j < 0 || i < 0) {
     fprintf(stderr, "hitori: error: Index out of bounds\n");
+    grid_free(g);
     exit(EXIT_FAILURE);
   }
 
@@ -162,6 +168,7 @@ get_color(int i, int j, const grid_t *g) {
 
   if (c != Grey && c != Black && c != White) {
     fprintf(stderr, "hitori: error: Unknown color\n");
+    grid_free(g);
     exit(EXIT_FAILURE);
   }
 
@@ -178,11 +185,13 @@ void
 set_value(int i, int j, grid_t *g, char c) {
   if (j >= g->size || i >= g->size || j < 0 || i < 0) {
     fprintf(stderr, "hitori: error: Index out of bounds\n");
+    grid_free(g);
     exit(EXIT_FAILURE);
   } else if ((unsigned char) c > g->size || (unsigned char) c == 0) {
     fprintf(
         stderr,
         "hitori: error: The given value must be between 1 and the grid size\n");
+    grid_free(g);
     exit(EXIT_FAILURE);
   }
 
@@ -200,6 +209,7 @@ char
 get_value(int i, int j, const grid_t *g) {
   if (j >= g->size || i >= g->size || j < 0 || i < 0) {
     fprintf(stderr, "hitori: error: Index out of bounds\n");
+    grid_free(g);
     exit(EXIT_FAILURE);
   }
 
@@ -218,6 +228,7 @@ bool
 unique_white(int i, int j, grid_t *g) {
   if (get_color(i, j, g) != White) {
     fprintf(stderr, "hitori: error: The input must be a white cell\n");
+    grid_free(g);
     exit(EXIT_FAILURE);
   }
 
@@ -245,6 +256,7 @@ void
 is_connected(int i, int j, grid_t *g, bool *seen) {
   if (get_color(i, j, g) == Black) {
     fprintf(stderr, "hitori: error: The input cant be a Black cell\n");
+    grid_free(g);
     exit(EXIT_FAILURE);
   }
 
@@ -271,6 +283,7 @@ bool
 no_black_adjacent(int i, int j, grid_t *g) {
   if (get_color(i, j, g) != Black) {
     fprintf(stderr, "hitori: error: The input must be a Black cell\n");
+    grid_free(g);
     exit(EXIT_FAILURE);
   }
 
@@ -305,6 +318,7 @@ is_consistent(grid_t *g) {
     fprintf(
         stderr,
         "hitori: error: Failed to allocate space for the grid. Please retry\n");
+    grid_free(g);
     exit(EXIT_FAILURE);
   }
 
@@ -365,7 +379,7 @@ is_valid(grid_t *g) {
 */
 
 /*
-  return true if the given caracter is part of the autorized values
+  Return true if the given caracter is part of the autorized values
   (1,2,3,4,5,6,7,8,9,a,b,c,d,e,f)
 */
 bool
@@ -373,4 +387,104 @@ check_char(const char c) {
   return (c == '1' || c == '2' || c == '3' || c == '4' || c == '5' ||
           c == '6' || c == '7' || c == '8' || c == '9' || c == 'a' ||
           c == 'b' || c == 'c' || c == 'd' || c == 'e' || c == 'f');
+}
+
+/*
+  Return the int associated to a value for instance 'a' -> 0x0A '2' -> 0x02
+*/
+int
+char_to_value(char c) {
+  if (c >= 'a') {
+    return c - 'a' + 10;
+  }
+  return c - '0';
+}
+
+/*
+  Somehow works pretty sure plenty of edge case are not treated have to comeback
+  l8tr
+*/
+void
+file_parser(grid_t *grid, char *grid_name) {
+  char line[MAX_GRID_SIZE];
+  FILE *fp = fopen(grid_name, "r");
+  if (fp == NULL) {
+    fprintf(stderr, "hitori: error: cannot open %s\n", grid_name);
+    exit(EXIT_FAILURE);
+  }
+  int actualChar = fgetc(fp);
+
+  int i = 0;
+  while (actualChar != EOF) {
+    int j = 0;
+
+    while (actualChar != '\n' && actualChar != EOF) {
+      if (actualChar != ' ' && actualChar != '\t') {
+
+        // This consume all text after a # symbol
+        if (actualChar == '#') {
+          while (actualChar != '\n' && actualChar != EOF) {
+            actualChar = fgetc(fp);
+          }
+          break;
+
+        } else if (!check_char(actualChar)) {
+          fprintf(stderr,
+                  "hitori: error: ‘%s’: wrong character ‘%c’ at line %d\n",
+                  grid_name, actualChar, i + 1);
+          grid_free(grid);
+          exit(EXIT_FAILURE);
+        }
+
+        if (i == 0 && j > MAX_GRID_SIZE) {
+          fprintf(stderr, "hitori: error: Grid size cannot exceed %d\n",
+                  MAX_GRID_SIZE);
+          grid_free(grid);
+          exit(EXIT_FAILURE);
+        }
+        line[j] = actualChar;
+        j++;
+      }
+      actualChar = fgetc(fp);
+    }
+
+    // This error is only checked if we are on the first line of the file and if
+    // there is a valid value on this line
+    if (i == 0 && j != 0 && j < MIN_GRID_SIZE) {
+      fprintf(stderr, "hitori: error: Grid size cannot be smaller than %d\n",
+              MIN_GRID_SIZE);
+      grid_free(grid);
+      exit(EXIT_FAILURE);
+    }
+
+    // if this line contains a real value we increment the line counter
+    if (j != 0) {
+      if (i == 0) {
+        grid_allocate(grid, j);
+      }
+
+      if (j != grid->size) {
+        fprintf(stderr,
+                "hitori: error: ‘%s’: line %d is malformed (wrong number of "
+                "columns)\n",
+                grid_name, i + 1);
+        grid_free(grid);
+        exit(EXIT_FAILURE);
+      }
+
+      for (int k = 0; k < j; k++) {
+        set_value(i, k, grid, char_to_value(line[k]));
+      }
+
+      i++;
+    }
+
+    actualChar = fgetc(fp);
+  }
+
+  if (i != grid->size) {
+    fprintf(stderr, "hitori: error: wrong number of lines\n");
+    grid_free(grid);
+    exit(EXIT_FAILURE);
+  }
 }
