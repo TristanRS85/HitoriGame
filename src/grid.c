@@ -16,10 +16,13 @@
 void
 grid_allocate(grid_t *g, int size) {
   if (size > MAX_GRID_SIZE) {
-    fprintf(stderr, "ERROR: Grid size cannot exceed %d\n", MAX_GRID_SIZE);
+    fprintf(stderr, "hitori: error: Grid size cannot exceed %d\n",
+            MAX_GRID_SIZE);
+    exit(EXIT_FAILURE);
   }
   if (!g) {
-    fprintf(stderr, "ERROR: NULL POINTER given yhe pointer can't be NULL\n");
+    fprintf(stderr,
+            "hitori: error: NULL POINTER given yhe pointer can't be NULL\n");
     exit(EXIT_FAILURE);
   }
 
@@ -27,8 +30,9 @@ grid_allocate(grid_t *g, int size) {
   g->grid = calloc(size, sizeof(char *));
 
   if (!g->grid) {
-    fprintf(stderr,
-            "ERROR: Failed to allocate space for the grid. Please retry\n");
+    fprintf(
+        stderr,
+        "hitori: error: Failed to allocate space for the grid. Please retry\n");
     exit(EXIT_FAILURE);
   }
 
@@ -39,8 +43,8 @@ grid_allocate(grid_t *g, int size) {
         free(g->grid[j]);
       }
       free(g->grid);
-      fprintf(stderr,
-              "ERROR: Failed to allocate space for the grid. Please retry\n");
+      fprintf(stderr, "hitori: error: Failed to allocate space for the grid. "
+                      "Please retry\n");
       exit(EXIT_FAILURE);
     }
   }
@@ -73,13 +77,14 @@ grid_free(const grid_t *g) {
 void
 grid_print(const grid_t *g, FILE *fd) {
   if (!g) {
-    fprintf(stderr, "ERROR: The given grid doesnt exist NULL POINTER\n");
+    fprintf(stderr,
+            "hitori: error: The given grid doesnt exist NULL POINTER\n");
     exit(EXIT_FAILURE);
   } else if (!g->grid) {
-    fprintf(stderr, "ERROR: The given grid is empty\n");
+    fprintf(stderr, "hitori: error: The given grid is empty\n");
     exit(EXIT_FAILURE);
   } else if (!fd) {
-    fprintf(stderr, "ERROR: The given file descriptor is NULL\n");
+    fprintf(stderr, "hitori: error: The given file descriptor is NULL\n");
     exit(EXIT_FAILURE);
   }
 
@@ -120,10 +125,10 @@ grid_print(const grid_t *g, FILE *fd) {
 void
 set_color(int i, int j, grid_t *g, color_t c) {
   if (j >= g->size || i >= g->size || j < 0 || i < 0) {
-    fprintf(stderr, "ERROR: Index out of bounds\n");
+    fprintf(stderr, "hitori: error: Index out of bounds\n");
     exit(EXIT_FAILURE);
   } else if (c != Grey && c != Black && c != White) {
-    fprintf(stderr, "ERROR: Color value is incorrect\n");
+    fprintf(stderr, "hitori: error: Color value is incorrect\n");
     exit(EXIT_FAILURE);
   }
 
@@ -141,7 +146,7 @@ set_color(int i, int j, grid_t *g, color_t c) {
 char
 get_color(int i, int j, const grid_t *g) {
   if (j >= g->size || i >= g->size || j < 0 || i < 0) {
-    fprintf(stderr, "ERROR: Index out of bounds\n");
+    fprintf(stderr, "hitori: error: Index out of bounds\n");
     exit(EXIT_FAILURE);
   }
 
@@ -151,7 +156,7 @@ get_color(int i, int j, const grid_t *g) {
   color_t c = (color_t) val;
 
   if (c != Grey && c != Black && c != White) {
-    fprintf(stderr, "ERROR: Unknown color\n");
+    fprintf(stderr, "hitori: error: Unknown color\n");
     exit(EXIT_FAILURE);
   }
 
@@ -167,10 +172,11 @@ get_color(int i, int j, const grid_t *g) {
 void
 set_value(int i, int j, grid_t *g, char c) {
   if (j >= g->size || i >= g->size || j < 0 || i < 0) {
-    fprintf(stderr, "ERROR: Index out of bounds\n");
+    fprintf(stderr, "hitori: error: Index out of bounds\n");
     exit(EXIT_FAILURE);
   } else if ((unsigned char) c > LOWER_BYTE_MASK) {
-    fprintf(stderr, "ERROR: The given value must be between 0x0F and 0x00\n");
+    fprintf(stderr,
+            "hitori: error: The given value must be between 0x0F and 0x00\n");
     exit(EXIT_FAILURE);
   }
 
@@ -187,7 +193,7 @@ set_value(int i, int j, grid_t *g, char c) {
 char
 get_value(int i, int j, const grid_t *g) {
   if (j >= g->size || i >= g->size || j < 0 || i < 0) {
-    fprintf(stderr, "ERROR: Index out of bounds\n");
+    fprintf(stderr, "hitori: error: Index out of bounds\n");
     exit(EXIT_FAILURE);
   }
 
@@ -205,7 +211,7 @@ get_value(int i, int j, const grid_t *g) {
 bool
 unique_white(int i, int j, grid_t *g) {
   if (get_color(i, j, g) != White) {
-    fprintf(stderr, "ERROR: The input must be a white cell\n");
+    fprintf(stderr, "hitori: error: The input must be a white cell\n");
     exit(EXIT_FAILURE);
   }
 
@@ -232,7 +238,7 @@ unique_white(int i, int j, grid_t *g) {
 void
 is_connected(int i, int j, grid_t *g, bool *seen) {
   if (get_color(i, j, g) == Black) {
-    fprintf(stderr, "ERROR: The input cant be a Black cell\n");
+    fprintf(stderr, "hitori: error: The input cant be a Black cell\n");
     exit(EXIT_FAILURE);
   }
 
@@ -258,7 +264,7 @@ is_connected(int i, int j, grid_t *g, bool *seen) {
 bool
 no_black_adjacent(int i, int j, grid_t *g) {
   if (get_color(i, j, g) != Black) {
-    fprintf(stderr, "ERROR: The input must be a Black cell\n");
+    fprintf(stderr, "hitori: error: The input must be a Black cell\n");
     exit(EXIT_FAILURE);
   }
 
@@ -290,8 +296,9 @@ is_consistent(grid_t *g) {
   bool dfsDone = false;
 
   if (!seen) {
-    fprintf(stderr,
-            "ERROR: Failed to allocate space for the grid. Please retry\n");
+    fprintf(
+        stderr,
+        "hitori: error: Failed to allocate space for the grid. Please retry\n");
     exit(EXIT_FAILURE);
   }
 
