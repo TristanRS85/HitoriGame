@@ -15,6 +15,9 @@
 */
 void
 grid_allocate(grid_t *g, int size) {
+  if (size > MAX_GRID_SIZE) {
+    fprintf(stderr, "ERROR: Grid size cannot exceed %d\n", MAX_GRID_SIZE);
+  }
   if (!g) {
     fprintf(stderr, "ERROR: NULL POINTER given yhe pointer can't be NULL\n");
     exit(EXIT_FAILURE);
