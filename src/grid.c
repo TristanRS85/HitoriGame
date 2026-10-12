@@ -20,6 +20,11 @@ grid_allocate(grid_t *g, int size) {
             MAX_GRID_SIZE);
     exit(EXIT_FAILURE);
   }
+  if (size < MIN_GRID_SIZE) {
+    fprintf(stderr, "hitori: error: Grid size cannot be smaller than %d\n",
+            MIN_GRID_SIZE);
+    exit(EXIT_FAILURE);
+  }
   if (!g) {
     fprintf(stderr,
             "hitori: error: NULL POINTER given yhe pointer can't be NULL\n");
@@ -174,9 +179,9 @@ set_value(int i, int j, grid_t *g, char c) {
   if (j >= g->size || i >= g->size || j < 0 || i < 0) {
     fprintf(stderr, "hitori: error: Index out of bounds\n");
     exit(EXIT_FAILURE);
-  } else if ((unsigned char) c > LOWER_BYTE_MASK) {
+  } else if ((unsigned char) c > LOWER_BYTE_MASK || (unsigned char) c == 0) {
     fprintf(stderr,
-            "hitori: error: The given value must be between 0x0F and 0x00\n");
+            "hitori: error: The given value must be between 0x0F and 0x01\n");
     exit(EXIT_FAILURE);
   }
 
@@ -360,11 +365,11 @@ is_valid(grid_t *g) {
 
 /*
   return true if the given caracter is part of the autorized values
-  (0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,f)
+  (1,2,3,4,5,6,7,8,9,a,b,c,d,e,f)
 */
 bool
 check_char(const char c) {
-  return (c == '0' || c == '1' || c == '2' || c == '3' || c == '4' ||
-          c == '5' || c == '6' || c == '7' || c == '8' || c == '9' ||
-          c == 'a' || c == 'b' || c == 'c' || c == 'd' || c == 'e' || c == 'f');
+  return (c == '1' || c == '2' || c == '3' || c == '4' || c == '5' ||
+          c == '6' || c == '7' || c == '8' || c == '9' || c == 'a' ||
+          c == 'b' || c == 'c' || c == 'd' || c == 'e' || c == 'f');
 }

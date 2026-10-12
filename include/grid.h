@@ -13,6 +13,7 @@
     Macro definition
 */
 
+#define MIN_GRID_SIZE   3
 #define MAX_GRID_SIZE   16
 #define WHITE_COLOR_ID  47
 #define GREY_COLOR_ID   243
@@ -51,5 +52,6 @@ bool is_valid(grid_t *g);
 // Grid parsing functions
 
 bool check_char(const char c);
+void file_parser(grid_t *grid, char *grid_name);
 
 #endif /* GRID_H */
