@@ -1,4 +1,5 @@
 #include "../include/grid.h"
+#include "../include/gridio.h"
 
 int
 main() {

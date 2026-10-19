@@ -1,0 +1,118 @@
+/*
+
+  This part of the code is used for the grid parsing
+
+*/
+
+#include "../include/gridio.h"
+
+/*
+  Return true if the given caracter is part of the autorized values
+  (1,2,3,4,5,6,7,8,9,a,b,c,d,e,f)
+*/
+bool
+check_char(const char c) {
+  return (c == '1' || c == '2' || c == '3' || c == '4' || c == '5' ||
+          c == '6' || c == '7' || c == '8' || c == '9' || c == 'a' ||
+          c == 'b' || c == 'c' || c == 'd' || c == 'e' || c == 'f');
+}
+
+/*
+  Return the int associated to a value for instance 'a' -> 0x0A '2' -> 0x02
+*/
+int
+char_to_value(char c) {
+  if (c >= 'a') {
+    return c - 'a' + 10;
+  }
+  return c - '0';
+}
+
+/*
+  Somehow works pretty sure plenty of edge case are not treated have to comeback
+  l8tr
+*/
+void
+file_parser(grid_t *grid, char *grid_name) {
+  char line[MAX_GRID_SIZE];
+  FILE *fp = fopen(grid_name, "r");
+  if (fp == NULL) {
+    fprintf(stderr, "hitori: error: cannot open %s\n", grid_name);
+    exit(EXIT_FAILURE);
+  }
+  int actualChar = fgetc(fp);
+
+  int i = 0;
+  while (actualChar != EOF) {
+    int j = 0;
+
+    while (actualChar != '\n' && actualChar != EOF) {
+      if (actualChar != ' ' && actualChar != '\t') {
+
+        // This consume all text after a # symbol
+        if (actualChar == '#') {
+          while (actualChar != '\n' && actualChar != EOF) {
+            actualChar = fgetc(fp);
+          }
+          break;
+
+        } else if (!check_char(actualChar)) {
+          fprintf(stderr,
+                  "hitori: error: ‘%s’: wrong character ‘%c’ at line %d\n",
+                  grid_name, actualChar, i + 1);
+          grid_free(grid);
+          exit(EXIT_FAILURE);
+        }
+
+        if (i == 0 && j > MAX_GRID_SIZE) {
+          fprintf(stderr, "hitori: error: Grid size cannot exceed %d\n",
+                  MAX_GRID_SIZE);
+          grid_free(grid);
+          exit(EXIT_FAILURE);
+        }
+        line[j] = actualChar;
+        j++;
+      }
+      actualChar = fgetc(fp);
+    }
+
+    // This error is only checked if we are on the first line of the file and if
+    // there is a valid value on this line
+    if (i == 0 && j != 0 && j < MIN_GRID_SIZE) {
+      fprintf(stderr, "hitori: error: Grid size cannot be smaller than %d\n",
+              MIN_GRID_SIZE);
+      grid_free(grid);
+      exit(EXIT_FAILURE);
+    }
+
+    // if this line contains a real value we increment the line counter
+    if (j != 0) {
+      if (i == 0) {
+        grid_allocate(grid, j);
+      }
+
+      if (j != grid->size) {
+        fprintf(stderr,
+                "hitori: error: ‘%s’: line %d is malformed (wrong number of "
+                "columns)\n",
+                grid_name, i + 1);
+        grid_free(grid);
+        exit(EXIT_FAILURE);
+      }
+
+      for (int k = 0; k < j; k++) {
+        set_value(i, k, grid, char_to_value(line[k]));
+      }
+
+      i++;
+    }
+
+    actualChar = fgetc(fp);
+  }
+
+  if (i != grid->size) {
+    fprintf(stderr, "hitori: error: wrong number of lines\n");
+    grid_free(grid);
+    exit(EXIT_FAILURE);
+  }
+}

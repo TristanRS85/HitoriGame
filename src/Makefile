@@ -4,13 +4,16 @@ LDFLAGS =
 
 all: ../hitori
 
-../hitori: ../build/hitori.o ../build/grid.o
+../hitori: ../build/hitori.o ../build/grid.o ../build/gridio.o
 	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
 
-../build/hitori.o: ./hitori.c ../include/hitori.h ../include/grid.h
+../build/hitori.o: ./hitori.c ../include/hitori.h ../include/grid.h ../include/gridio.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ -c $<
 
 ../build/grid.o: ./grid.c ../include/grid.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ -c $<
+
+../build/gridio.o: ./gridio.c ../include/gridio.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ -c $<
 
 clean:
