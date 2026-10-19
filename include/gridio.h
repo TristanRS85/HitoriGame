@@ -8,7 +8,7 @@
 #include "./grid.h"
 
 /*
-    All function implemented by grid.c
+    All function implemented by gridio.c
 */
 
 bool check_char(const char c);

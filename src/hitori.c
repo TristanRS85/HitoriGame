@@ -1,8 +1,7 @@
-#include "../include/grid.h"
-#include "../include/gridio.h"
+#include "../include/hitori.h"
 
 int
-main() {
+main(int argc, char *argv[]) {
 
   FILE *fp = fopen("test2.txt", "w");
 
