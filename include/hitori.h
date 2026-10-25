@@ -31,6 +31,7 @@ typedef struct {
   FILE *output;
   bool all;
   bool unique;
+  bool generate;
   int size;
 } config;
 
