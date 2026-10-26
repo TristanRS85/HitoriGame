@@ -96,14 +96,22 @@ main(int argc, char *argv[]) {
       fprintf(stderr, "hitori: error: no input grid given!\n");
       exit(EXIT_FAILURE);
     }
-    FILE *input_grid = fopen(argv[optind], "r");
     if (configuration.all) {
       // resolve_all(grid_t, voir suite de signature plus tard...) TODO
       fprintf(stderr, "WIP!!!\n");
       exit(EXIT_FAILURE);
     } else {
+      grid_t *g;
+      file_parser(g, argv[optind]);
+      if (!solver_v1(g)) {
+        fclose(configuration.output);
+        fprintf(stderr, "hitori: error: the solver was not able to resolve the "
+                        "given grid\n");
+        exit(EXIT_FAILURE);
+      } else {
+        grid_print(g, configuration.output);
+      }
     }
-    fclose(input_grid);
   }
   fclose(configuration.output);
 }

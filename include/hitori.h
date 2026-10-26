@@ -21,6 +21,7 @@
 
 #include "./grid.h"
 #include "./gridio.h"
+#include "./heuristics.h"
 #include <getopt.h>
 
 /*
