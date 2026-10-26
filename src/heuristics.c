@@ -141,3 +141,19 @@ adjacent(grid_t *g) {
   }
   return modified;
 }
+
+bool
+solver_v1(grid_t *g) {
+  bool cond = true;
+
+  while (cond) {
+    cond = false;
+
+    cond |= propagate_black(g);
+    cond |= propagate_white(g);
+    cond |= sandwiched(g);
+    cond |= adjacent(g);
+  }
+
+  return is_valid(g);
+}
