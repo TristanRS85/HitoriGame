@@ -35,3 +35,40 @@ propagate_black(grid_t *g) {
   }
   return modified;
 }
+
+/*
+    This function checks every white cell and set all same value cell in this
+   line/column to black. This is done by looking each cell and if the color is
+   white we look each cell in this line and column and if they have the same
+   value we set them to Black. The function return true only if at least one
+   cell was modified
+*/
+bool
+propagate_white(grid_t *g) {
+  bool modified = false;
+
+  for (int i = 0; i < g->size; i++) {
+    for (int j = 0; j < g->size; j++) {
+
+      if (get_color(i, j, g) == White) {
+        int cellValue = get_value(i, j, g);
+
+        for (int newI = 0; newI < g->size; newI++) {
+          if (newI != i && get_value(newI, j, g) == cellValue &&
+              get_color(newI, j, g) != Black) {
+            modified = true;
+            set_color(newI, j, g, Black);
+          }
+        }
+        for (int newJ = 0; newJ < g->size; newJ++) {
+          if (newJ != j && get_value(i, newJ, g) == cellValue &&
+              get_color(i, newJ, g) != Black) {
+            modified = true;
+            set_color(i, newJ, g, Black);
+          }
+        }
+      }
+    }
+  }
+  return modified;
+}
