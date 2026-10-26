@@ -1,5 +1,4 @@
 #include "../include/hitori.h"
-#include <stdio.h>
 
 config configuration = {.output = NULL,
                         .all = false,
@@ -101,7 +100,7 @@ main(int argc, char *argv[]) {
       fprintf(stderr, "WIP!!!\n");
       exit(EXIT_FAILURE);
     } else {
-      grid_t *g;
+      grid_t *g = NULL;
       file_parser(g, argv[optind]);
       if (!solver_v1(g)) {
         fclose(configuration.output);
