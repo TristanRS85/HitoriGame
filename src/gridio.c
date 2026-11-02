@@ -4,7 +4,7 @@
 
 */
 
-#include "../include/gridio.h"
+#include "gridio.h"
 
 /*
   Return true if the given caracter is part of the autorized values

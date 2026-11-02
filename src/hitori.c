@@ -1,4 +1,4 @@
-#include "../include/hitori.h"
+#include "hitori.h"
 
 config configuration = {.output = NULL,
                         .all = false,
@@ -100,15 +100,15 @@ main(int argc, char *argv[]) {
       fprintf(stderr, "WIP!!!\n");
       exit(EXIT_FAILURE);
     } else {
-      grid_t *g = NULL;
-      file_parser(g, argv[optind]);
-      if (!solver_v1(g)) {
+      grid_t g;
+      file_parser(&g, argv[optind]);
+      if (!solver_v1(&g)) {
         fclose(configuration.output);
         fprintf(stderr, "hitori: error: the solver was not able to resolve the "
                         "given grid\n");
         exit(EXIT_FAILURE);
       } else {
-        grid_print(g, configuration.output);
+        grid_print(&g, configuration.output);
       }
     }
   }

@@ -5,7 +5,7 @@
 
 */
 
-#include "../include/heuristics.h"
+#include "heuristics.h"
 
 /*
     This function checks every black cell and set all adjacent cell to white.
@@ -145,6 +145,9 @@ adjacent(grid_t *g) {
 bool
 solver_v1(grid_t *g) {
   bool cond = true;
+  #ifdef DEBUG
+            int i = 1;
+  #endif
 
   while (cond) {
     cond = false;
@@ -153,6 +156,12 @@ solver_v1(grid_t *g) {
     cond |= propagate_white(g);
     cond |= sandwiched(g);
     cond |= adjacent(g);
+
+    #ifdef DEBUG
+            fprintf(stdout, "grid at step %d\n", i);
+            grid_print(g, stdout);
+            i++;
+    #endif
   }
 
   return is_valid(g);

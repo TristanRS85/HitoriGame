@@ -5,7 +5,7 @@
     Header files needed by gridio.c
 */
 
-#include "./grid.h"
+#include "grid.h"
 
 /*
     All function implemented by gridio.c

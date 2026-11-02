@@ -5,7 +5,7 @@
 
 */
 
-#include "../include/grid.h"
+#include "grid.h"
 
 /*
   Allocate a size by size matrix of bytes (where the 4 MSB represent the colour
@@ -121,6 +121,7 @@ grid_print(const grid_t *g, FILE *fd) {
     }
     fprintf(fd, "\n");
   }
+  fprintf(fd, "\n");
 }
 
 /*
