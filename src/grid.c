@@ -117,7 +117,7 @@ grid_print(const grid_t *g, FILE *fd) {
         break;
       }
 
-      fprintf(fd, "%s\e[%dm%x\e[0m", j == 0 ? "" : " ", color_id, val);
+      fprintf(fd, "\e[%dm %x \e[0m", color_id, val);
     }
     fprintf(fd, "\n");
   }
