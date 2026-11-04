@@ -29,8 +29,12 @@ char_to_value(char c) {
 }
 
 /*
-  Somehow works pretty sure plenty of edge case are not treated have to comeback
-  l8tr
+  Read the file caracter by caracter. Ignore spaces and tabs, and discard the
+  rest of a line after '#'. The number of values on the first non-empty line set
+  the grid size. Each value on every non-empty line is then converted and stored
+  at its row and column. Exit with an error if the file can't be opened,
+  contains an unsupported caracter or has a row with the wrong number of values,
+  or doesn't contain a square grid between MIN_GRID_SIZE and MAX_GRID_SIZE.
 */
 void
 file_parser(grid_t *grid, char *grid_name) {
