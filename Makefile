@@ -13,12 +13,8 @@ help:
 	@echo " make debug      Build the software in debug mode"
 	@echo " make help       Display this help"
 
-test: build/test.o src/gridio.c src/grid.c src/heuristics.c
-	$(CC) -std=c11 -Wall -Wextra -Iinclude -o test build/test.o src/gridio.c src/grid.c src/heuristics.c
-
-build/test.o: tests/test.c include/gridio.h include/grid.h include/heuristics.h
-	mkdir -p build
-	$(CC) -std=c11 -Wall -Wextra -Iinclude -c -o $@ tests/test.c
+test:
+	make -C ./src test
 
 uninstall:
 	make -C ./src clean
@@ -28,4 +24,4 @@ uninstall:
 debug:
 	make -C ./src debug
 
-.phony: all clean help test uninstall debug
+.PHONY: all clean help test uninstall debug

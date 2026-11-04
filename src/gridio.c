@@ -38,6 +38,13 @@ char_to_value(char c) {
 */
 void
 file_parser(grid_t *grid, char *grid_name) {
+  if (!grid) {
+    fprintf(stderr, "hitori: error: grid pointer cannot be NULL\n");
+    exit(EXIT_FAILURE);
+  }
+  grid->size = 0;
+  grid->grid = NULL;
+
   char line[MAX_GRID_SIZE];
   FILE *fp = fopen(grid_name, "r");
   if (fp == NULL) {
@@ -68,7 +75,7 @@ file_parser(grid_t *grid, char *grid_name) {
           exit(EXIT_FAILURE);
         }
 
-        if (i == 0 && j > MAX_GRID_SIZE) {
+        if (i == 0 && j >= MAX_GRID_SIZE) {
           fprintf(stderr, "hitori: error: Grid size cannot exceed %d\n",
                   MAX_GRID_SIZE);
           grid_free(grid);
@@ -95,7 +102,7 @@ file_parser(grid_t *grid, char *grid_name) {
         grid_allocate(grid, j);
       }
 
-      if (j != grid->size) {
+      if (j != grid->size || i >= grid->size) {
         fprintf(stderr,
                 "hitori: error: ‘%s’: line %d is malformed (wrong number of "
                 "columns)\n",
@@ -114,9 +121,11 @@ file_parser(grid_t *grid, char *grid_name) {
     actualChar = fgetc(fp);
   }
 
-  if (i != grid->size) {
+  if (i == 0 || i != grid->size) {
     fprintf(stderr, "hitori: error: wrong number of lines\n");
     grid_free(grid);
     exit(EXIT_FAILURE);
   }
+
+  fclose(fp);
 }

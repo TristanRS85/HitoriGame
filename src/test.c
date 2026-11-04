@@ -80,9 +80,9 @@ test_grid_consistency_and_connectivity(void) {
   grid_t grid;
   grid_allocate(&grid, 3);
   const char values[3][3] = {
-    {1, 2, 3},
-    {2, 3, 1},
-    {3, 1, 2},
+      {1, 2, 3},
+      {2, 3, 1},
+      {3, 1, 2},
   };
   for (int i = 0; i < grid.size; i++) {
     for (int j = 0; j < grid.size; j++) {
@@ -115,9 +115,9 @@ test_grid_duplicate_white_and_grey(void) {
   grid_t grid;
   grid_allocate(&grid, 3);
   const char values[3][3] = {
-    {1, 2, 3},
-    {2, 3, 1},
-    {3, 1, 2},
+      {1, 2, 3},
+      {2, 3, 1},
+      {3, 1, 2},
   };
   for (int i = 0; i < grid.size; i++) {
     for (int j = 0; j < grid.size; j++) {
@@ -144,9 +144,9 @@ test_grid_duplicate_white_and_grey(void) {
 static void
 fill_test_grid(grid_t *grid) {
   const char values[3][3] = {
-    {1, 2, 3},
-    {2, 3, 1},
-    {3, 1, 2},
+      {1, 2, 3},
+      {2, 3, 1},
+      {3, 1, 2},
   };
   for (int i = 0; i < grid->size; i++) {
     for (int j = 0; j < grid->size; j++) {
@@ -238,48 +238,48 @@ test_solver_v1(void) {
 }
 
 static const char *const heuristic_grid_paths[] = {
-  "tests/grids_student/solvable/s03_01.txt",
-  "tests/grids_student/solvable/s03_02.txt",
-  "tests/grids_student/solvable/s03_03.txt",
-  "tests/grids_student/solvable/s04_01.txt",
-  "tests/grids_student/solvable/s04_02.txt",
-  "tests/grids_student/solvable/s04_03.txt",
-  "tests/grids_student/solvable/s04_04.txt",
-  "tests/grids_student/solvable/s05_01.txt",
-  "tests/grids_student/solvable/s05_02.txt",
-  "tests/grids_student/solvable/s05_03.txt",
-  "tests/grids_student/solvable/s05_04.txt",
-  "tests/grids_student/solvable/s05_05.txt",
-  "tests/grids_student/solvable/s06_01.txt",
-  "tests/grids_student/solvable/s06_02.txt",
-  "tests/grids_student/solvable/s06_03.txt",
-  "tests/grids_student/solvable/s06_04.txt",
-  "tests/grids_student/solvable/s06_05.txt",
-  "tests/grids_student/solvable/s07_01.txt",
-  "tests/grids_student/solvable/s07_02.txt",
-  "tests/grids_student/solvable/s07_03.txt",
-  "tests/grids_student/solvable/s07_04.txt",
-  "tests/grids_student/solvable/s07_05.txt",
-  "tests/grids_student/solvable/s08_01.txt",
-  "tests/grids_student/solvable/s08_02.txt",
-  "tests/grids_student/solvable/s08_03.txt",
-  "tests/grids_student/solvable/s08_04.txt",
-  "tests/grids_student/solvable/s08_05.txt",
-  "tests/grids_student/solvable/s09_01.txt",
-  "tests/grids_student/solvable/s09_02.txt",
-  "tests/grids_student/solvable/s09_03.txt",
-  "tests/grids_student/solvable/s09_04.txt",
-  "tests/grids_student/solvable/s10_01.txt",
-  "tests/grids_student/solvable/s10_02.txt",
-  "tests/grids_student/solvable/s10_03.txt",
-  "tests/grids_student/solvable/s10_04.txt",
-  "tests/grids_student/solvable/s11_01.txt",
-  "tests/grids_student/solvable/s11_02.txt",
-  "tests/grids_student/solvable/s11_03.txt",
-  "tests/grids_student/solvable/s12_01.txt",
-  "tests/grids_student/solvable/s12_02.txt",
-  "tests/grids_web/grid_heuristics.txt",
-  NULL,
+    "tests/grids_student/solvable/s03_01.txt",
+    "tests/grids_student/solvable/s03_02.txt",
+    "tests/grids_student/solvable/s03_03.txt",
+    "tests/grids_student/solvable/s04_01.txt",
+    "tests/grids_student/solvable/s04_02.txt",
+    "tests/grids_student/solvable/s04_03.txt",
+    "tests/grids_student/solvable/s04_04.txt",
+    "tests/grids_student/solvable/s05_01.txt",
+    "tests/grids_student/solvable/s05_02.txt",
+    "tests/grids_student/solvable/s05_03.txt",
+    "tests/grids_student/solvable/s05_04.txt",
+    "tests/grids_student/solvable/s05_05.txt",
+    "tests/grids_student/solvable/s06_01.txt",
+    "tests/grids_student/solvable/s06_02.txt",
+    "tests/grids_student/solvable/s06_03.txt",
+    "tests/grids_student/solvable/s06_04.txt",
+    "tests/grids_student/solvable/s06_05.txt",
+    "tests/grids_student/solvable/s07_01.txt",
+    "tests/grids_student/solvable/s07_02.txt",
+    "tests/grids_student/solvable/s07_03.txt",
+    "tests/grids_student/solvable/s07_04.txt",
+    "tests/grids_student/solvable/s07_05.txt",
+    "tests/grids_student/solvable/s08_01.txt",
+    "tests/grids_student/solvable/s08_02.txt",
+    "tests/grids_student/solvable/s08_03.txt",
+    "tests/grids_student/solvable/s08_04.txt",
+    "tests/grids_student/solvable/s08_05.txt",
+    "tests/grids_student/solvable/s09_01.txt",
+    "tests/grids_student/solvable/s09_02.txt",
+    "tests/grids_student/solvable/s09_03.txt",
+    "tests/grids_student/solvable/s09_04.txt",
+    "tests/grids_student/solvable/s10_01.txt",
+    "tests/grids_student/solvable/s10_02.txt",
+    "tests/grids_student/solvable/s10_03.txt",
+    "tests/grids_student/solvable/s10_04.txt",
+    "tests/grids_student/solvable/s11_01.txt",
+    "tests/grids_student/solvable/s11_02.txt",
+    "tests/grids_student/solvable/s11_03.txt",
+    "tests/grids_student/solvable/s12_01.txt",
+    "tests/grids_student/solvable/s12_02.txt",
+    "tests/grids_web/grid_heuristics.txt",
+    NULL,
 };
 
 static void
@@ -303,16 +303,30 @@ test_solver_on_fixtures(void) {
 */
 
 static const char *const valid_grid_paths[] = {
-  "tests/grids_student/weird_form/w01.txt",
-  "tests/grids_student/weird_form/w02.txt",
-  "tests/grids_student/weird_form/w03.txt",
-  NULL,
+    "tests/grids_student/weird_form/w01.txt",
+    "tests/grids_student/weird_form/w02.txt",
+    "tests/grids_student/weird_form/w03.txt",
+    NULL,
 };
 
+static const char *const invalid_grid_paths[] = {
+    "tests/grids_student/weird_form/parser_empty.txt",
+    "tests/grids_web/syntax_incorrect.txt",
+    "tests/grids_student/weird_form/parser_extra_row.txt",
+    "tests/grids_student/weird_form/parser_invalid_char.txt",
+    "tests/grids_student/weird_form/parser_missing_row.txt",
+    "tests/grids_student/weird_form/parser_long_row.txt",
+    "tests/grids_student/weird_form/parser_short_row.txt",
+    "tests/grids_student/weird_form/parser_too_small.txt",
+    NULL,
+};
+
+static const size_t expected_invalid_grid_count = 8;
+
 static const char expected_grids[][25] = {
-  {4, 4, 3, 5, 5, 1, 4, 2, 1, 4, 4, 2, 5, 3, 1, 4, 5, 3, 1, 5, 5, 1, 4, 2, 3},
-  {1, 2, 3, 1, 1, 2, 2, 1, 3, 2, 1, 1, 4, 3, 1, 2},
-  {3, 2, 3, 4, 2, 1, 2, 2, 1, 3, 3, 4, 1, 2, 2, 2},
+    {4, 4, 3, 5, 5, 1, 4, 2, 1, 4, 4, 2, 5, 3, 1, 4, 5, 3, 1, 5, 5, 1, 4, 2, 3},
+    {1, 2, 3, 1, 1, 2, 2, 1, 3, 2, 1, 1, 4, 3, 1, 2},
+    {3, 2, 3, 4, 2, 1, 2, 2, 1, 3, 3, 4, 1, 2, 2, 2},
 };
 
 static const int expected_sizes[] = {5, 4, 4};
@@ -357,19 +371,28 @@ test_file_parser(void) {
     grid_free(&grid);
   }
 
-  pid_t child = fork();
-  assert(child >= 0);
-  if (child == 0) {
-    grid_t grid;
-    char path[] = "tests/grids_web/syntax_incorrect.txt";
-    file_parser(&grid, path);
-    _exit(EXIT_SUCCESS);
+  size_t rejected_grid_count = 0;
+  for (size_t i = 0; invalid_grid_paths[i] != NULL; i++) {
+    pid_t child = fork();
+    assert(child >= 0);
+    if (child == 0) {
+      grid_t grid = {0};
+      file_parser(&grid, (char *) invalid_grid_paths[i]);
+      _exit(EXIT_SUCCESS);
+    }
+
+    int status;
+    assert(waitpid(child, &status, 0) == child);
+    if (!WIFEXITED(status) || WEXITSTATUS(status) != EXIT_FAILURE) {
+      fprintf(stderr, "file_parser did not reject %s\n", invalid_grid_paths[i]);
+    }
+    assert(WIFEXITED(status) && WEXITSTATUS(status) == EXIT_FAILURE);
+    rejected_grid_count++;
   }
 
-  int status;
-  assert(waitpid(child, &status, 0) == child);
-  assert(WIFEXITED(status) && WEXITSTATUS(status) == EXIT_FAILURE);
-  fprintf(stderr, "file_parser correctly exited with failure on invalid input.\n");
+  assert(rejected_grid_count == expected_invalid_grid_count);
+  fprintf(stderr, "file_parser rejected all %zu invalid grids.\n",
+          rejected_grid_count);
 }
 
 int
