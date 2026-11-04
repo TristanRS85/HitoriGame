@@ -3,6 +3,7 @@ all:
 
 clean:
 	make -C ./src clean
+	rm -f test build/test.o build/test
 
 help:
 	@echo "Usage:"
@@ -12,12 +13,19 @@ help:
 	@echo " make debug      Build the software in debug mode"
 	@echo " make help       Display this help"
 
-test:
-	@echo "Why are you here"
+test: build/test.o src/gridio.c src/grid.c src/heuristics.c
+	$(CC) -std=c11 -Wall -Wextra -Iinclude -o test build/test.o src/gridio.c src/grid.c src/heuristics.c
+
+build/test.o: tests/test.c include/gridio.h include/grid.h include/heuristics.h
+	mkdir -p build
+	$(CC) -std=c11 -Wall -Wextra -Iinclude -c -o $@ tests/test.c
 
 uninstall:
 	make -C ./src clean
-	rm ./hitori 
+	rm ./hitori
+	rm ./test
 
 debug:
 	make -C ./src debug
+
+.phony: all clean help test uninstall debug

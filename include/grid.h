@@ -48,5 +48,8 @@ void set_value(int i, int j, grid_t *g, char c);
 char get_value(int i, int j, const grid_t *g);
 bool is_consistent(grid_t *g);
 bool is_valid(grid_t *g);
+bool unique_white(int i, int j, grid_t *g);
+void is_connected(int i, int j, grid_t *g, bool *seen);
+bool no_black_adjacent(int i, int j, grid_t *g);
 
 #endif /* GRID_H */
