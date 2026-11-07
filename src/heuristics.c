@@ -145,9 +145,9 @@ adjacent(grid_t *g) {
 bool
 solver_v1(grid_t *g) {
   bool cond = true;
-  #ifdef DEBUG
-            int i = 1;
-  #endif
+#ifdef DEBUG
+  int i = 1;
+#endif
 
   while (cond) {
     cond = false;
@@ -157,11 +157,11 @@ solver_v1(grid_t *g) {
     cond |= sandwiched(g);
     cond |= adjacent(g);
 
-    #ifdef DEBUG
-            fprintf(stdout, "grid at step %d\n", i);
-            grid_print(g, stdout);
-            i++;
-    #endif
+#ifdef DEBUG
+    fprintf(stdout, "grid at step %d\n", i);
+    grid_print(g, stdout);
+    i++;
+#endif
   }
 
   return is_valid(g);

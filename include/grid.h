@@ -8,6 +8,9 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#ifdef DEBUG
+#include <assert.h>
+#endif
 
 /*
     Macro definition

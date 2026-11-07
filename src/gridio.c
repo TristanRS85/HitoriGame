@@ -75,12 +75,22 @@ file_parser(grid_t *grid, char *grid_name) {
           exit(EXIT_FAILURE);
         }
 
-        if (i == 0 && j >= MAX_GRID_SIZE) {
-          fprintf(stderr, "hitori: error: Grid size cannot exceed %d\n",
-                  MAX_GRID_SIZE);
+        if (j >= MAX_GRID_SIZE) {
+          if (i == 0) {
+            fprintf(stderr, "hitori: error: Grid size cannot exceed %d\n",
+                    MAX_GRID_SIZE);
+          } else {
+            fprintf(stderr,
+                    "hitori: error: ‘%s’: line %d is malformed (wrong number "
+                    "of columns)\n",
+                    grid_name, i + 1);
+          }
           grid_free(grid);
           exit(EXIT_FAILURE);
         }
+#ifdef DEBUG
+        assert(j >= 0 && j < (int) sizeof(line));
+#endif
         line[j] = actualChar;
         j++;
       }
@@ -112,6 +122,10 @@ file_parser(grid_t *grid, char *grid_name) {
       }
 
       for (int k = 0; k < j; k++) {
+#ifdef DEBUG
+        assert(i >= 0 && i < grid->size);
+        assert(k >= 0 && k < grid->size);
+#endif
         set_value(i, k, grid, char_to_value(line[k]));
       }
 
@@ -128,4 +142,7 @@ file_parser(grid_t *grid, char *grid_name) {
   }
 
   fclose(fp);
+#ifdef DEBUG
+  fprintf(stderr, "[DEBUG MODE] grid '%s' loaded\n", grid_name);
+#endif
 }

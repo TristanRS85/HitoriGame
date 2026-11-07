@@ -133,6 +133,10 @@ grid_print(const grid_t *g, FILE *fd) {
 */
 void
 set_color(int i, int j, grid_t *g, color_t c) {
+#ifdef DEBUG
+  assert(g != NULL && g->grid != NULL);
+  assert(i >= 0 && i < g->size && j >= 0 && j < g->size);
+#endif
   if (j >= g->size || i >= g->size || j < 0 || i < 0) {
     fprintf(stderr, "hitori: error: Index out of bounds\n");
     grid_free(g);
@@ -156,6 +160,10 @@ set_color(int i, int j, grid_t *g, color_t c) {
 */
 char
 get_color(int i, int j, const grid_t *g) {
+#ifdef DEBUG
+  assert(g != NULL && g->grid != NULL);
+  assert(i >= 0 && i < g->size && j >= 0 && j < g->size);
+#endif
   if (j >= g->size || i >= g->size || j < 0 || i < 0) {
     fprintf(stderr, "hitori: error: Index out of bounds\n");
     grid_free(g);
@@ -184,6 +192,10 @@ get_color(int i, int j, const grid_t *g) {
 */
 void
 set_value(int i, int j, grid_t *g, char c) {
+#ifdef DEBUG
+  assert(g != NULL && g->grid != NULL);
+  assert(i >= 0 && i < g->size && j >= 0 && j < g->size);
+#endif
   if (j >= g->size || i >= g->size || j < 0 || i < 0) {
     fprintf(stderr, "hitori: error: Index out of bounds\n");
     grid_free(g);
@@ -208,6 +220,10 @@ set_value(int i, int j, grid_t *g, char c) {
 */
 char
 get_value(int i, int j, const grid_t *g) {
+#ifdef DEBUG
+  assert(g != NULL && g->grid != NULL);
+  assert(i >= 0 && i < g->size && j >= 0 && j < g->size);
+#endif
   if (j >= g->size || i >= g->size || j < 0 || i < 0) {
     fprintf(stderr, "hitori: error: Index out of bounds\n");
     grid_free(g);
@@ -255,6 +271,12 @@ unique_white(int i, int j, grid_t *g) {
 */
 void
 is_connected(int i, int j, grid_t *g, bool *seen) {
+#ifdef DEBUG
+  assert(g != NULL && g->grid != NULL);
+  assert(seen != NULL);
+  assert(i >= 0 && i < g->size && j >= 0 && j < g->size);
+  assert(i * g->size + j < g->size * g->size);
+#endif
   if (get_color(i, j, g) == Black) {
     fprintf(stderr, "hitori: error: The input cant be a Black cell\n");
     grid_free(g);
@@ -269,6 +291,9 @@ is_connected(int i, int j, grid_t *g, bool *seen) {
     if (newI < 0 || newI >= g->size || newJ < 0 || newJ >= g->size) {
       continue;
     }
+#ifdef DEBUG
+    assert(newI * g->size + newJ < g->size * g->size);
+#endif
     if (get_color(newI, newJ, g) == Black || seen[newI * g->size + newJ]) {
       continue;
     }
@@ -312,6 +337,10 @@ no_black_adjacent(int i, int j, grid_t *g) {
 */
 bool
 is_consistent(grid_t *g) {
+#ifdef DEBUG
+  assert(g != NULL && g->grid != NULL);
+  assert(g->size >= MIN_GRID_SIZE && g->size <= MAX_GRID_SIZE);
+#endif
   bool *seen = calloc(g->size * g->size, sizeof(bool));
   bool dfsDone = false;
 
@@ -332,6 +361,9 @@ is_consistent(grid_t *g) {
           return false;
         }
       } else {   // if the color is Grey or White
+#ifdef DEBUG
+        assert(i * g->size + j < g->size * g->size);
+#endif
         if (!dfsDone) {
           is_connected(i, j, g, seen);
           dfsDone = true;
