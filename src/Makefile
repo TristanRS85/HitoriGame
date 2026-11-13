@@ -7,10 +7,10 @@ all: ../hitori
 
 test: ../test
 
-../hitori: ../build/hitori.o ../build/grid.o ../build/gridio.o ../build/heuristics.o
+../hitori: ../build/hitori.o ../build/grid.o ../build/gridio.o ../build/heuristics.o ../build/generate.o
 	$(CC) $(CFLAGS) -o $@ $^
 
-../build/hitori.o: ./hitori.c ../include/hitori.h ../include/grid.h ../include/gridio.h ../include/heuristics.h
+../build/hitori.o: ./hitori.c ../include/hitori.h ../include/grid.h ../include/gridio.h ../include/heuristics.h ../include/generate.h
 	$(CC) $(CFLAGS) -o $@ -c $<
 
 ../build/grid.o: ./grid.c ../include/grid.h
@@ -20,6 +20,9 @@ test: ../test
 	$(CC) $(CFLAGS) -o $@ -c $<
 
 ../build/heuristics.o: ./heuristics.c ../include/heuristics.h
+	$(CC) $(CFLAGS) -o $@ -c $<
+
+../build/generate.o: ./generate.c ../include/generate.h
 	$(CC) $(CFLAGS) -o $@ -c $<
 
 ../test: ../hitori ../build/test.o

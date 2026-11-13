@@ -19,6 +19,7 @@
     Header files needed by hitori.c
 */
 
+#include "generate.h"
 #include "grid.h"
 #include "gridio.h"
 #include "heuristics.h"

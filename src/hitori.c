@@ -1,4 +1,6 @@
 #include "hitori.h"
+#include "grid.h"
+#include <stdio.h>
 
 config configuration = {.output = NULL,
                         .all = false,
@@ -79,6 +81,11 @@ main(int argc, char *argv[]) {
 
   // Function calls
   if (configuration.generate || configuration.unique) {
+    if (optind < argc) {
+      fclose(configuration.output);
+      fprintf(stderr, "hitori: error: -g and -u dont take a file input\n");
+      exit(EXIT_FAILURE);
+    }
     if (configuration.unique) {
       // generate_unique_grid(grid_t, configuration.size voir suite de signature
       // plus tard...) TODO
@@ -87,8 +94,11 @@ main(int argc, char *argv[]) {
     } else {
       // generate_grid(grid_t, configuration.size voir suite de signature plus
       // tard...) TODO
-      fprintf(stderr, "WIP!!!\n");
-      exit(EXIT_FAILURE);
+      grid_t g;
+      grid_allocate(&g, configuration.size);
+      grid_generate(&g);
+      grid_print(&g, configuration.output);
+      grid_free(&g);
     }
   } else {
     if (optind >= argc) {
