@@ -106,9 +106,11 @@ main(int argc, char *argv[]) {
         fclose(configuration.output);
         fprintf(stderr, "hitori: error: the solver was not able to resolve the "
                         "given grid\n");
+        grid_free(&g);
         exit(EXIT_FAILURE);
       } else {
         grid_print(&g, configuration.output);
+        grid_free(&g);
       }
     }
   }
