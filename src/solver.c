@@ -41,3 +41,31 @@ grid_select_choice(grid_t *g, int *i, int *j) {
 #endif
   }
 }
+
+grid_t *
+grid_solver(grid_t *grid, const mode_t mode) {
+  bool cond = true;
+#ifdef DEBUG
+  int i = 1;
+#endif
+
+  while (cond) {
+    cond = false;
+
+    cond |= propagate_black(grid);
+    cond |= propagate_white(grid);
+    cond |= sandwiched(grid);
+    cond |= adjacent(grid);
+
+#ifdef DEBUG
+    fprintf(stdout, "grid at step %d\n", i);
+    grid_print(g, stdout);
+    i++;
+#endif
+  }
+  // DEEP COPY
+  // THEN GUESS A CELL
+  // THEN RECURSIVE CALL
+
+  return is_valid(g);
+}
