@@ -24,6 +24,7 @@
 #include "gridio.h"
 #include "heuristics.h"
 #include <getopt.h>
+#include <time.h>
 
 /*
     Structure needed by hitori.c

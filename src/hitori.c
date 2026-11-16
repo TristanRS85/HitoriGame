@@ -11,6 +11,7 @@ config configuration = {.output = NULL,
 int
 main(int argc, char *argv[]) {
 
+  srand(time(NULL));
   configuration.output = stdout;
 
   static struct option long_options[] = {

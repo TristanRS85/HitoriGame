@@ -15,7 +15,6 @@
 */
 void
 grid_generate(grid_t *g) {
-  srand(time(NULL));
   for (int i = 0; i < g->size; i++) {
     for (int j = 0; j < g->size; j++) {
       int x = rand() % g->size + 1;
