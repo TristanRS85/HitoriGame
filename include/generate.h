@@ -7,7 +7,6 @@
 
 #include "grid.h"
 #include <stdlib.h>
-#include <time.h>
 
 /*
     All function implemented by generate.c

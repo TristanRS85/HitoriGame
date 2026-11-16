@@ -7,7 +7,7 @@ all: ../hitori
 
 test: ../test
 
-../hitori: ../build/hitori.o ../build/grid.o ../build/gridio.o ../build/heuristics.o ../build/generate.o ../build.solver.h
+../hitori: ../build/hitori.o ../build/grid.o ../build/gridio.o ../build/heuristics.o ../build/generate.o ../build/solver.o
 	$(CC) $(CFLAGS) -o $@ $^
 
 ../build/hitori.o: ./hitori.c ../include/hitori.h ../include/grid.h ../include/gridio.h ../include/heuristics.h ../include/generate.h ../include/solver.h

@@ -1,5 +1,5 @@
 all:
-	make -C ./src
+	make -C ./src all
 
 clean:
 	make -C ./src clean
@@ -19,7 +19,6 @@ test:
 uninstall:
 	make -C ./src clean
 	rm ./hitori
-	rm ./test
 
 debug:
 	make -C ./src debug
