@@ -404,3 +404,34 @@ is_valid(grid_t *g) {
 
   return true;
 }
+
+void
+grid_copy(grid_t *gs, grid_t *gd) {
+  if (!gs) {
+    fprintf(stderr, "hitori: error: gs pointer can't be null\n");
+    if (gd) {
+      grid_free(gd);
+    }
+    exit(EXIT_FAILURE);
+  }
+  if (!gd) {
+    fprintf(stderr, "hitori: error: gd pointer can't be null\n");
+    grid_free(gs);
+    exit(EXIT_FAILURE);
+  }
+  if (gd->size != gs->size) {
+    fprintf(
+        stderr,
+        "hitori: error: Both grid have to be initialized to the same size\n");
+    grid_free(gs);
+    grid_free(gd);
+    exit(EXIT_FAILURE);
+  }
+
+  for (int i = 0; i < gs->size; i++) {
+    for (int j = 0; j < gs->size; j++) {
+      set_color(i, j, gd, (color_t) get_color(i, j, gs));
+      set_value(i, j, gd, get_value(i, j, gs));
+    }
+  }
+}

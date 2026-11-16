@@ -54,5 +54,6 @@ bool is_valid(grid_t *g);
 bool unique_white(int i, int j, grid_t *g);
 void is_connected(int i, int j, grid_t *g, bool *seen);
 bool no_black_adjacent(int i, int j, grid_t *g);
+void grid_copy(grid_t *gs, grid_t *gd);
 
 #endif /* GRID_H */
