@@ -1,7 +1,7 @@
 CFLAGS = -std=c11 -Wall -Wextra -O2 -I../include 
 
 debug: CFLAGS = -std=c11 -Wall -Wextra -g -O0 -DDEBUG -I../include
-debug: ../hitori
+debug: clean all
 
 all: ../hitori
 

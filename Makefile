@@ -19,6 +19,7 @@ test:
 uninstall:
 	make -C ./src clean
 	rm ./hitori
+	rm ./test
 
 debug:
 	make -C ./src debug
