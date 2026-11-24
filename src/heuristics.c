@@ -28,7 +28,7 @@ propagate_black(grid_t *g) {
 
           if (newI < 0 || newI >= g->size || newJ < 0 || newJ >= g->size) {
             continue;
-          } else if (get_color(newI, newJ, g) != White) {
+          } else if (get_color(newI, newJ, g) == Grey) {
             set_color(newI, newJ, g, White);
             modified = true;
           }
@@ -58,14 +58,14 @@ propagate_white(grid_t *g) {
 
         for (int newI = 0; newI < g->size; newI++) {
           if (newI != i && get_value(newI, j, g) == cellValue &&
-              get_color(newI, j, g) != Black) {
+              get_color(newI, j, g) == Grey) {
             modified = true;
             set_color(newI, j, g, Black);
           }
         }
         for (int newJ = 0; newJ < g->size; newJ++) {
           if (newJ != j && get_value(i, newJ, g) == cellValue &&
-              get_color(i, newJ, g) != Black) {
+              get_color(i, newJ, g) == Grey) {
             modified = true;
             set_color(i, newJ, g, Black);
           }
@@ -90,13 +90,13 @@ sandwiched(grid_t *g) {
     for (int i = 0; i < g->size && i + 2 < g->size; i++) {
 
       if (get_value(i, k, g) == get_value(i + 2, k, g) &&
-          get_color(i + 1, k, g) != White) {
+          get_color(i + 1, k, g) == Grey) {
         modified = true;
         set_color(i + 1, k, g, White);
       }
 
       if (get_value(k, i, g) == get_value(k, i + 2, g) &&
-          get_color(k, i + 1, g) != White) {
+          get_color(k, i + 1, g) == Grey) {
         modified = true;
         set_color(k, i + 1, g, White);
       }
@@ -121,7 +121,7 @@ adjacent(grid_t *g) {
       if (j + 1 < g->size && get_value(i, j + 1, g) == val) {
         for (int x = 0; x < g->size; x++) {
           if (x != j && x != j + 1 && get_value(i, x, g) == val &&
-              get_color(i, x, g) != Black) {
+              get_color(i, x, g) == Grey) {
             set_color(i, x, g, Black);
             modified = true;
           }
@@ -131,7 +131,7 @@ adjacent(grid_t *g) {
       if (i + 1 < g->size && get_value(i + 1, j, g) == val) {
         for (int x = 0; x < g->size; x++) {
           if (x != i && x != i + 1 && get_value(x, j, g) == val &&
-              get_color(x, j, g) != Black) {
+              get_color(x, j, g) == Grey) {
             set_color(x, j, g, Black);
             modified = true;
           }
