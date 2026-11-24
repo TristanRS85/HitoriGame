@@ -23,6 +23,7 @@
 #include "grid.h"
 #include "gridio.h"
 #include "heuristics.h"
+#include "solver.h"
 #include <getopt.h>
 #include <time.h>
 

@@ -1,6 +1,4 @@
 #include "hitori.h"
-#include "grid.h"
-#include <stdio.h>
 
 config configuration = {.output = NULL,
                         .all = false,
@@ -108,21 +106,19 @@ main(int argc, char *argv[]) {
     }
     if (configuration.all) {
       // resolve_all(grid_t, voir suite de signature plus tard...) TODO
-      fprintf(stderr, "WIP!!!\n");
-      exit(EXIT_FAILURE);
+      grid_t g;
+      file_parser(&g, argv[optind]);
+      grid_solver(&g, MODE_ALL, configuration.output);
+      grid_free(&g);
     } else {
       grid_t g;
       file_parser(&g, argv[optind]);
-      if (!solver_v1(&g)) {
-        fclose(configuration.output);
-        fprintf(stderr, "hitori: error: the solver was not able to resolve the "
-                        "given grid\n");
-        grid_free(&g);
-        exit(EXIT_FAILURE);
+      if (grid_solver(&g, MODE_FIRST, configuration.output) != NULL) {
+        grid_print(&g, stdout);
       } else {
-        grid_print(&g, configuration.output);
-        grid_free(&g);
+        fprintf(stdout, "No solution\n");
       }
+      grid_free(&g);
     }
   }
   fclose(configuration.output);
