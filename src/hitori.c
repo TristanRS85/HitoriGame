@@ -115,9 +115,9 @@ main(int argc, char *argv[]) {
       grid_t g;
       file_parser(&g, argv[optind]);
       if (grid_solver(&g, MODE_FIRST, configuration.output) != NULL) {
-        grid_print(&g, stdout);
+        grid_print(&g, configuration.output);
       } else {
-        fprintf(stdout, "No solution\n");
+        fprintf(configuration.output, "No solution\n");
       }
       grid_free(&g);
     }
