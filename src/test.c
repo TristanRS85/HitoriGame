@@ -1,8 +1,11 @@
 #include "grid.h"
 #include "gridio.h"
+#include "generate.h"
 #include "heuristics.h"
+#include "solver.h"
 
 #include <assert.h>
+#include <dirent.h>
 #include <string.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -135,6 +138,37 @@ test_grid_duplicate_white_and_grey(void) {
   assert(is_consistent(&grid));
   assert(!is_valid(&grid));
   grid_free(&grid);
+}
+
+static void
+test_grid_copy(void) {
+  grid_t source;
+  grid_t destination;
+  grid_allocate(&source, 3);
+  grid_allocate(&destination, 3);
+
+  for (int i = 0; i < source.size; i++) {
+    for (int j = 0; j < source.size; j++) {
+      set_value(i, j, &source,
+                (char) ((i + j) % source.size + 1));
+    }
+  }
+  set_value(0, 1, &source, 2);
+  set_color(0, 1, &source, Black);
+  set_value(2, 2, &source, 3);
+  set_color(2, 2, &source, White);
+
+  grid_copy(&source, &destination);
+
+  for (int i = 0; i < source.size; i++) {
+    for (int j = 0; j < source.size; j++) {
+      assert(get_value(i, j, &destination) == get_value(i, j, &source));
+      assert(get_color(i, j, &destination) == get_color(i, j, &source));
+    }
+  }
+
+  grid_free(&source);
+  grid_free(&destination);
 }
 
 /*
@@ -395,6 +429,147 @@ test_file_parser(void) {
           rejected_grid_count);
 }
 
+/*
+  Tests for the generate.c and solver.c functions.
+*/
+
+static void
+test_grid_generate(void) {
+  grid_t grid;
+  grid_allocate(&grid, 6);
+  srand(1234);
+  grid_generate(&grid);
+
+  for (int i = 0; i < grid.size; i++) {
+    for (int j = 0; j < grid.size; j++) {
+      assert(get_value(i, j, &grid) >= 1);
+      assert(get_value(i, j, &grid) <= grid.size);
+      assert(get_color(i, j, &grid) == Grey);
+    }
+  }
+
+  grid_free(&grid);
+}
+
+static void
+test_grid_select_choice(void) {
+  grid_t grid;
+  grid_allocate(&grid, 3);
+  srand(1234);
+
+  int i = -1;
+  int j = -1;
+  grid_select_choice(&grid, &i, &j);
+
+  assert(i >= 0 && i < grid.size);
+  assert(j >= 0 && j < grid.size);
+  assert(get_color(i, j, &grid) != Grey);
+
+  int changed = 0;
+  for (int row = 0; row < grid.size; row++) {
+    for (int column = 0; column < grid.size; column++) {
+      if (get_color(row, column, &grid) != Grey) {
+        changed++;
+      }
+    }
+  }
+  assert(changed == 1);
+  grid_free(&grid);
+}
+
+static void
+test_grid_solver(void) {
+  grid_t grid;
+  file_parser(&grid,
+              (char *) "tests/grids_student/backtrack_solution_unique/"
+                       "bt_05x05_1.txt");
+  FILE *output = tmpfile();
+  assert(output != NULL);
+
+  grid_t *solution = grid_solver(&grid, MODE_FIRST, output);
+  assert(solution == &grid);
+  assert(is_valid(&grid));
+
+  fclose(output);
+  grid_free(&grid);
+}
+
+static void
+test_backtracking_fixtures(void) {
+  const char *directories[] = {
+      "tests/grids_student/backtrack_solution_unique",
+      "tests/grids_student/backtrack_solutions_multiples",
+  };
+  const bool expect_unique[] = {true, false};
+
+  for (size_t directory_index = 0;
+       directory_index < sizeof(directories) / sizeof(directories[0]);
+       directory_index++) {
+    DIR *directory = opendir(directories[directory_index]);
+    assert(directory != NULL);
+    size_t fixture_count = 0;
+
+    struct dirent *entry;
+    while ((entry = readdir(directory)) != NULL) {
+      const char *extension = strrchr(entry->d_name, '.');
+      if (!extension || strcmp(extension, ".txt") != 0) {
+        continue;
+      }
+
+      char path[512];
+      assert(snprintf(path, sizeof(path), "%s/%s", directories[directory_index],
+                      entry->d_name) < (int) sizeof(path));
+
+      grid_t grid;
+      file_parser(&grid, path);
+      FILE *output = tmpfile();
+      assert(output != NULL);
+
+      int solution_count = 0;
+      grid_solver_rec(&grid, MODE_ALL, &solution_count, output);
+
+      if (expect_unique[directory_index]) {
+        assert(solution_count == 1);
+      } else {
+        assert(solution_count > 1);
+      }
+
+      fclose(output);
+      grid_free(&grid);
+      fixture_count++;
+    }
+
+    closedir(directory);
+    assert(fixture_count > 0);
+  }
+}
+
+static void
+test_grid_generate_unique(void) {
+  grid_t grid;
+  grid_allocate(&grid, 3);
+  srand(1234);
+
+  grid_generate_unique(&grid);
+
+  for (int i = 0; i < grid.size; i++) {
+    for (int j = 0; j < grid.size; j++) {
+      assert(get_value(i, j, &grid) >= 1);
+      assert(get_value(i, j, &grid) <= grid.size);
+      assert(get_color(i, j, &grid) == Grey);
+    }
+  }
+
+  FILE *output = tmpfile();
+  assert(output != NULL);
+  int solution_count = 0;
+  grid_solver_rec(&grid, MODE_ALL, &solution_count, output);
+  assert(solution_count == 1);
+
+  fclose(output);
+  grid_free(&grid);
+}
+
 int
 main(void) {
   fprintf(stderr, "Running grid.c tests...\n");
@@ -403,6 +578,7 @@ main(void) {
   test_grid_print();
   test_grid_consistency_and_connectivity();
   test_grid_duplicate_white_and_grey();
+  test_grid_copy();
   fprintf(stderr, "All grid.c tests passed.\n");
 
   fprintf(stderr, "Running heuristics.c tests...\n");
@@ -419,5 +595,13 @@ main(void) {
   test_char_to_value();
   test_file_parser();
   fprintf(stderr, "All gridio.c tests passed.\n");
+
+  fprintf(stderr, "Running generate.c and solver.c tests...\n");
+  test_grid_generate();
+  test_grid_select_choice();
+  test_grid_solver();
+  test_backtracking_fixtures();
+  test_grid_generate_unique();
+  fprintf(stderr, "All generate.c and solver.c tests passed.\n");
   return EXIT_SUCCESS;
 }

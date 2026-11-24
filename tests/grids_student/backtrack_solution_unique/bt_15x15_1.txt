@@ -1,0 +1,15 @@
+f d 5 5 7 8 3 3 6 1 8 a 1 2 8
+7 1 c a 9 a 4 8 3 f 8 1 6 e 2
+5 f e 7 3 6 e 1 9 d e 3 8 9 9
+e c f f a b 1 4 9 f 5 2 3 d f
+9 d 6 2 4 4 c b d 7 a 6 3 8 e
+b 7 e 9 f 3 8 f 1 d 6 d a d 4
+a 6 7 8 1 2 f d 4 8 5 e 9 5 d
+c f d 8 6 1 3 2 b 2 f 9 3 1 e
+f 9 a 2 e d 8 7 e b 3 2 1 6 c
+e d 1 c a 5 7 9 7 2 1 b f 7 6
+6 8 5 5 3 9 d e 2 d 7 4 4 f 9
+1 a e 1 d 7 5 2 e 6 9 a 2 7 f
+4 2 3 e e f 1 b 3 9 d 7 d b 8
+1 3 2 d f e 7 6 c a 2 8 4 b 2
+d 7 2 f e c b 2 8 3 c 6 a 9 7

@@ -6,6 +6,7 @@ debug: ../hitori
 all: ../hitori
 
 test: ../test
+	cd .. && ./test
 
 ../hitori: ../build/hitori.o ../build/grid.o ../build/gridio.o ../build/heuristics.o ../build/generate.o ../build/solver.o
 	$(CC) $(CFLAGS) -o $@ $^
@@ -29,9 +30,9 @@ test: ../test
 	$(CC) $(CFLAGS) -o $@ -c $<
 
 ../test: ../hitori ../build/test.o
-	$(CC) $(CFLAGS) -o ../test ../build/test.o ./gridio.c ./grid.c ./heuristics.c
+	$(CC) $(CFLAGS) -o ../test ../build/test.o ./gridio.c ./grid.c ./heuristics.c ./generate.c ./solver.c
 
-../build/test.o: ./test.c ../include/gridio.h ../include/grid.h ../include/heuristics.h
+../build/test.o: ./test.c ../include/gridio.h ../include/grid.h ../include/heuristics.h ../include/generate.h ../include/solver.h
 	mkdir -p ../build
 	$(CC) $(CFLAGS) -o $@ -c $<
 

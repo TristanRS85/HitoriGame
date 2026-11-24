@@ -35,12 +35,17 @@ grid_generate(grid_t *g) {
 void
 grid_generate_unique(grid_t *g) {
   FILE *null = fopen("/dev/null", "w");
+  if (!null) {
+    fprintf(stderr, "hitori: error: cannot open /dev/null\n");
+    exit(EXIT_FAILURE);
+  }
   int nb_sol = 0;
   do {
     grid_generate(g);
     nb_sol = 0;
     grid_solver_rec(g, MODE_ALL, &nb_sol, null);
   } while (nb_sol != 1);
+  fclose(null);
   for (int i = 0; i < g->size; i++) {
     for (int j = 0; j < g->size; j++) {
       set_color(i, j, g, Grey);
