@@ -55,6 +55,9 @@ main(int argc, char *argv[]) {
         exit(EXIT_FAILURE);
       }
       break;
+    default:
+      fprintf(stderr, "hitori: error: unknown option '-%c'\n", optopt);
+      exit(EXIT_FAILURE);
     }
   }
 
