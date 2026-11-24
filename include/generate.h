@@ -13,5 +13,6 @@
 */
 
 void grid_generate(grid_t *g);
+void grid_generate_unique(grid_t *g);
 
 #endif /* GENERATE_H */

@@ -109,7 +109,7 @@ grid_solver_rec(grid_t *grid, const mode_t_solver mode, int *nb_sol, FILE *fd) {
       (*nb_sol)++;
       fprintf(fd, "Solution %d\n", *nb_sol);
       fprintf(fd, "Grid for solution %d\n", *nb_sol);
-      grid_print(grid, stdout);
+      grid_print(grid, fd);
       return NULL;
     }
     // in first mode we return the first solution
