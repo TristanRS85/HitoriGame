@@ -405,6 +405,10 @@ is_valid(grid_t *g) {
   return true;
 }
 
+/*
+  Take a source grid (gs) and copy it into a destination grid (gd). Both must
+  have been initialized with the same size and be a valid pointer.
+*/
 void
 grid_copy(grid_t *gs, grid_t *gd) {
   if (!gs) {
