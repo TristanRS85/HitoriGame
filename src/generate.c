@@ -9,7 +9,7 @@
 
 /*
   This function generate a fully random grid. It takes a initialized grid and
-  fill it with randomly choosen value between 1 and g->size (f being the maximum
+  fill it with randomly chosen values between 1 and g->size (f being the maximum
   value) it also set all cells to Grey. It does that by generating a seed based
   on the actual time and it use this seed to generate a random number modulo the
   grid size.
@@ -27,7 +27,7 @@ grid_generate(grid_t *g) {
 
 /*
   Generate a unique grid. WARNING works only on linux also works fine on small
-  grids but not on big grids. It's really a dumb implementation I made it for
+  grids but not on big grids. It's really a simple implementation I made it for
   fun. It works by generating a random grid an then check the number of solution
   with backtracking and it does that until it generate a unique solution grid.
   So the complexity is ridiculous.

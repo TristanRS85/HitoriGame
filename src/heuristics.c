@@ -80,7 +80,7 @@ propagate_white(grid_t *g) {
     This function checks every line and columns it then slide a window of 3
    elements on each one of these lines/columns it will then check if the cell 0
    and 2 of the window have the same value in this case it will set the cell 1
-   to White. Also this function returns true only if the grid gets modify.
+   to White. Also this function returns true only if the grid gets modified.
 */
 bool
 sandwiched(grid_t *g) {
@@ -107,7 +107,7 @@ sandwiched(grid_t *g) {
 
 /*
     This function checks the neighbor of every cell (i+1 and j+1) and if they
-   both have the same value all other occurence of this value in this
+   both have the same value all other occurrences of this value in this
    line/column will be Black. This function return true only if the grid was
    modified by this call.
 */

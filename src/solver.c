@@ -9,7 +9,7 @@
 /*
   Takes all the grey cell index in g and then pick one randomly it also sets the
   color of the cell white if the random number picked is a multiple of 2 black
-  otherwise. It update the input grid and the i,j value given to the modified
+  otherwise. It updates the input grid and the i,j value given to the modified
   cell.
 */
 void
@@ -45,24 +45,24 @@ grid_select_choice(grid_t *g, int *i, int *j) {
   if (x % 2 == 0) {
     set_color(tab_i[x], tab_j[x], g, White);
 #ifdef DEBUG
-    fprintf(stderr, " and it's color is White\n");
+    fprintf(stderr, " and its color is White\n");
 #endif
   } else {
     set_color(tab_i[x], tab_j[x], g, Black);
 #ifdef DEBUG
-    fprintf(stderr, " and it's color is Black\n");
+    fprintf(stderr, " and its color is Black\n");
 #endif
   }
 }
 
 /*
-  Recursive part for grid solving. It symply apply the heuristic then check if
-  the grid is inconsistent (it backtrack in this case) then it check if it's
+  Recursive part for grid solving. It simply applies the heuristic then check if
+  the grid is inconsistent (it backtracks in this case) then it checks if it's
   valid. If so an we are in mode all we print the solution number and the
-  solution and the nreturn null to continue our search. If we are in first mode
-  we return imediately. Then we have the recursive hypothesis we create a grid2
+  solution and then return null to continue our search. If we are in first mode
+  we return immediately. Then we have the recursive hypothesis we create a grid2
   where we copy the value of grid then we take one cell paint it black or white
-  we call our solver on grid two. The is two outcoume either the return value is
+  we call our solver on grid two. There are two outcomes: either the return value is
   not NULL and then we have an answer in first mode so we return or we have
   value is NULL (so we need to backtrack either because we found a solution in
   mode all or because the guessed color caused an inconsistency) in this case we
@@ -125,14 +125,14 @@ grid_solver_rec(grid_t *grid, const mode_t_solver mode, int *nb_sol, FILE *fd) {
   int j;
   grid_select_choice(&grid2, &i, &j);
 
-  // solutio found in first mode so we return
+  // solution found in first mode so we return
   if (grid_solver_rec(&grid2, mode, nb_sol, fd) != NULL) {
     grid_copy(&grid2, grid);
     grid_free(&grid2);
     return grid;
   }
 
-  // if we are there the color chosen initialy was bad so we change it (or we
+  // if we are there the color chosen initially was bad so we change it (or we
   // are in all mode so we test other configuration)
   if (get_color(i, j, &grid2) == Black) {
     set_color(i, j, grid, White);
@@ -141,7 +141,7 @@ grid_solver_rec(grid_t *grid, const mode_t_solver mode, int *nb_sol, FILE *fd) {
   }
   grid_copy(grid, &grid2);
 
-  // solutio found in first mode so we return
+  // solution found in first mode so we return
   if (grid_solver_rec(&grid2, mode, nb_sol, fd) != NULL) {
     grid_copy(&grid2, grid);
     grid_free(&grid2);

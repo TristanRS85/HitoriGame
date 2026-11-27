@@ -7,7 +7,7 @@
 #include "gridio.h"
 
 /*
-  Return true if the given caracter is part of the autorized values
+  Return true if the given character is part of the authorized values
   (1,2,3,4,5,6,7,8,9,a,b,c,d,e,f)
 */
 bool
@@ -29,11 +29,11 @@ char_to_value(char c) {
 }
 
 /*
-  Read the file caracter by caracter. Ignore spaces and tabs, and discard the
+  Read the file character by character. Ignore spaces and tabs, and discard the
   rest of a line after '#'. The number of values on the first non-empty line set
   the grid size. Each value on every non-empty line is then converted and stored
   at its row and column. Exit with an error if the file can't be opened,
-  contains an unsupported caracter or has a row with the wrong number of values,
+  contains an unsupported character or has a row with the wrong number of values,
   or doesn't contain a square grid between MIN_GRID_SIZE and MAX_GRID_SIZE.
 */
 void
@@ -60,7 +60,7 @@ file_parser(grid_t *grid, char *grid_name) {
     while (actualChar != '\n' && actualChar != EOF) {
       if (actualChar != ' ' && actualChar != '\t') {
 
-        // This consume all text after a # symbol
+        // This consumes all text after a # symbol
         if (actualChar == '#') {
           while (actualChar != '\n' && actualChar != EOF) {
             actualChar = fgetc(fp);

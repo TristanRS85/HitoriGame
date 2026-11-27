@@ -85,7 +85,7 @@ main(int argc, char *argv[]) {
   if (configuration.generate || configuration.unique) {
     if (optind < argc) {
       fclose(configuration.output);
-      fprintf(stderr, "hitori: error: -g and -u dont take a file input\n");
+      fprintf(stderr, "hitori: error: -g and -u don't take a file input\n");
       exit(EXIT_FAILURE);
     }
     if (configuration.unique) {
@@ -95,8 +95,7 @@ main(int argc, char *argv[]) {
       grid_print(&g, configuration.output);
       grid_free(&g);
     } else {
-      // generate_grid(grid_t, configuration.size voir suite de signature plus
-      // tard...) TODO
+      // generate_grid(grid_t, configuration.size, see TODO for the signature)
       grid_t g;
       grid_allocate(&g, configuration.size);
       grid_generate(&g);
@@ -109,7 +108,7 @@ main(int argc, char *argv[]) {
       exit(EXIT_FAILURE);
     }
     if (configuration.all) {
-      // resolve_all(grid_t, voir suite de signature plus tard...) TODO
+      // resolve_all(grid_t, see TODO for the signature)
       grid_t g;
       file_parser(&g, argv[optind]);
       grid_solver(&g, MODE_ALL, configuration.output);

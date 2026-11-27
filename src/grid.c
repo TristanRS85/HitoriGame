@@ -27,7 +27,7 @@ grid_allocate(grid_t *g, int size) {
   }
   if (!g) {
     fprintf(stderr,
-            "hitori: error: NULL POINTER given yhe pointer can't be NULL\n");
+            "hitori: error: NULL POINTER given; the pointer can't be NULL\n");
     exit(EXIT_FAILURE);
   }
 
@@ -74,8 +74,8 @@ grid_free(const grid_t *g) {
 
 /*
   Takes a pointer to an opened file and write the grid associated to the grid_t
-  g to the file. Each caracter of the grid is separated by an unique whitespace,
-  every caracter has his color displayed with his ANSI code and each line finish
+  g to the file. Each character of the grid is separated by a single whitespace,
+  every character has its color displayed with its ANSI code and each line finishes
   by \n. If the file pointer given is NULL we return EXIT_FAILURE, if the grid
   is empty and if the file descriptor is NULL.
 */
@@ -83,7 +83,7 @@ void
 grid_print(const grid_t *g, FILE *fd) {
   if (!g) {
     fprintf(stderr,
-            "hitori: error: The given grid doesnt exist NULL POINTER\n");
+            "hitori: error: The given grid doesn't exist: NULL POINTER\n");
     grid_free(g);
     exit(EXIT_FAILURE);
   } else if (!g->grid) {
@@ -128,7 +128,7 @@ grid_print(const grid_t *g, FILE *fd) {
   Take the position i,j of a cell of g and set the color using the value
   associated to Black, Grey and White. It works by erasing the value of the
   previous color then shifting the value of c by 4 and then copying this value
-  to the 4 MSB of the byte. The function return an error if given an incorect
+  to the 4 MSB of the byte. The function returns an error if given an incorrect
   index or if the color given is unknown.
 */
 void
@@ -153,10 +153,10 @@ set_color(int i, int j, grid_t *g, color_t c) {
 
 /*
   Take the position i,j of a cell of g and return the numerical value associated
-  to his color (so 0 for Grey, 1 for Black and 2 for White). It's done by
+  to its color (so 0 for Grey, 1 for Black and 2 for White). It's done by
   shifting by 4 the bits representing the color in order to cast the color type
   to check if it's a valid color and then return. get_color returns an error if
-  given an incorect index or if the color of the cell is unknown.
+  given an incorrect index or if the color of the cell is unknown.
 */
 char
 get_color(int i, int j, const grid_t *g) {
@@ -185,9 +185,9 @@ get_color(int i, int j, const grid_t *g) {
 }
 
 /*
-  Take the position i,j of a cell of g and set it's value to a value between
-  0x00 and 0x0F. It's done by reseting the curent value and putting the 4 LSB of
-  c inside the cell. set_value returns an error if given an incorect index or if
+  Take the position i,j of a cell of g and set its value to a value between
+  0x00 and 0x0F. It's done by resetting the current value and putting the 4 LSB of
+  c inside the cell. set_value returns an error if given an incorrect index or if
   the given value of the cell is not between 1 or the grid size.
 */
 void
@@ -215,7 +215,7 @@ set_value(int i, int j, grid_t *g, char c) {
 /*
   Take the position i,j of a cell of g and return the value associated (so a
   value between 0x00 and 0x0F). It's done by keeping only the 4 LSB in order to
-  get the value of the cell. get_value returns an error if given an incorect
+  get the value of the cell. get_value returns an error if given an incorrect
   index.
 */
 char
@@ -239,7 +239,7 @@ get_value(int i, int j, const grid_t *g) {
 /*
   Take the position i,j of a white cell and return true if there only one white
   cell on this line and column that has the same value (i.e herself). This
-  function return an error if it's called on a non white cell.
+  function returns an error if it's called on a non-white cell.
 */
 bool
 unique_white(int i, int j, grid_t *g) {
@@ -265,8 +265,8 @@ unique_white(int i, int j, grid_t *g) {
   This function take the position of a white or grey cell inside of the grid g
   and a pointer to an array of boolean this array has a size by size length with
   all cells set to false. The function will modify this array by setting each
-  coresponding visited cell to true we will do that by implementing a simple
-  modified DFS algorithm. The function return an error if a black cell is given
+  corresponding visited cell to true we will do that by implementing a simple
+  modified DFS algorithm. The function returns an error if a black cell is given
   as an input.
 */
 void
@@ -278,7 +278,7 @@ is_connected(int i, int j, grid_t *g, bool *seen) {
   assert(i * g->size + j < g->size * g->size);
 #endif
   if (get_color(i, j, g) == Black) {
-    fprintf(stderr, "hitori: error: The input cant be a Black cell\n");
+    fprintf(stderr, "hitori: error: The input can't be a Black cell\n");
     grid_free(g);
     exit(EXIT_FAILURE);
   }
