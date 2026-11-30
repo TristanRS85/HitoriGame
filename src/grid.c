@@ -6,6 +6,7 @@
 */
 
 #include "grid.h"
+#include <stdio.h>
 
 /*
   Allocate a size by size matrix of bytes (where the 4 MSB represent the colour
@@ -75,9 +76,9 @@ grid_free(const grid_t *g) {
 /*
   Takes a pointer to an opened file and write the grid associated to the grid_t
   g to the file. Each character of the grid is separated by a single whitespace,
-  every character has its color displayed with its ANSI code and each line finishes
-  by \n. If the file pointer given is NULL we return EXIT_FAILURE, if the grid
-  is empty and if the file descriptor is NULL.
+  every character has its color displayed with its ANSI code and each line
+  finishes by \n. If the file pointer given is NULL we return EXIT_FAILURE, if
+  the grid is empty and if the file descriptor is NULL.
 */
 void
 grid_print(const grid_t *g, FILE *fd) {
@@ -95,6 +96,10 @@ grid_print(const grid_t *g, FILE *fd) {
     grid_free(g);
     exit(EXIT_FAILURE);
   }
+  int color_info = 0;
+  if (fd == stdout) {
+    color_info = 1;
+  }
 
   for (int i = 0; i < g->size; i++) {
     char val;
@@ -104,20 +109,28 @@ grid_print(const grid_t *g, FILE *fd) {
       color = get_color(i, j, g);
       val = get_value(i, j, g);
       int color_id;
+      char color_char;
 
       switch (color) {
       case White:
         color_id = WHITE_COLOR_ID;
+        color_char = 'W';
         break;
       case Grey:
         color_id = GREY_COLOR_ID;
+        color_char = 'G';
         break;
       case Black:
         color_id = BLACK_COLOR_ID;
+        color_char = 'B';
         break;
       }
 
-      fprintf(fd, "\e[%dm %x \e[0m", color_id, val);
+      if (color_info == 1) {
+        fprintf(fd, "\e[%dm %x \e[0m", color_id, val);
+      } else {
+        fprintf(fd, "%x%c ", val, color_char);
+      }
     }
     fprintf(fd, "\n");
   }
@@ -186,9 +199,9 @@ get_color(int i, int j, const grid_t *g) {
 
 /*
   Take the position i,j of a cell of g and set its value to a value between
-  0x00 and 0x0F. It's done by resetting the current value and putting the 4 LSB of
-  c inside the cell. set_value returns an error if given an incorrect index or if
-  the given value of the cell is not between 1 or the grid size.
+  0x00 and 0x0F. It's done by resetting the current value and putting the 4 LSB
+  of c inside the cell. set_value returns an error if given an incorrect index
+  or if the given value of the cell is not between 1 or the grid size.
 */
 void
 set_value(int i, int j, grid_t *g, char c) {
