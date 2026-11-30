@@ -1,6 +1,6 @@
+#include "generate.h"
 #include "grid.h"
 #include "gridio.h"
-#include "generate.h"
 #include "heuristics.h"
 #include "solver.h"
 
@@ -70,9 +70,9 @@ test_grid_print(void) {
 
   char printed[512] = {0};
   assert(fread(printed, 1, sizeof(printed) - 1, output) > 0);
-  assert(strstr(printed, "\033[47m 1 \033[0m") != NULL);
-  assert(strstr(printed, "\033[40m 2 \033[0m") != NULL);
-  assert(strstr(printed, "\033[243m 3 \033[0m") != NULL);
+  assert(strstr(printed, "1W") != NULL);
+  assert(strstr(printed, "2B") != NULL);
+  assert(strstr(printed, "3G") != NULL);
 
   fclose(output);
   grid_free(&grid);
@@ -149,8 +149,7 @@ test_grid_copy(void) {
 
   for (int i = 0; i < source.size; i++) {
     for (int j = 0; j < source.size; j++) {
-      set_value(i, j, &source,
-                (char) ((i + j) % source.size + 1));
+      set_value(i, j, &source, (char) ((i + j) % source.size + 1));
     }
   }
   set_value(0, 1, &source, 2);
@@ -480,9 +479,8 @@ test_grid_select_choice(void) {
 static void
 test_grid_solver(void) {
   grid_t grid;
-  file_parser(&grid,
-              (char *) "tests/grids_student/backtrack_solution_unique/"
-                       "bt_05x05_1.txt");
+  file_parser(&grid, (char *) "tests/grids_student/backtrack_solution_unique/"
+                              "bt_05x05_1.txt");
   FILE *output = tmpfile();
   assert(output != NULL);
 
